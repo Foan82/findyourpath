@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-theme="light" style="color-scheme:light">
 <head>
+<meta name="color-scheme" content="light only">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Find Your Path</title>
@@ -15,7 +16,7 @@
     --radius:22px; --radius-sm:14px;
     --ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",system-ui,sans-serif;
   }
-  @media (prefers-color-scheme: dark){
+  @media (prefers-color-scheme: dark) and (not all){
     :root{--bg:#000;--bg2:#1c1c1e;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#98989d;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.16);--accent:#5b9df0;--shadow:0 1px 3px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.5);--shadow-lg:0 2px 6px rgba(0,0,0,.5),0 24px 60px rgba(0,0,0,.6);}
   }
   [data-theme="light"]{--bg:#ebf2fc;--bg2:#fff;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.12);--accent:#5b9df0;--shadow:0 1px 3px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);--shadow-lg:0 2px 6px rgba(0,0,0,.05),0 24px 60px rgba(0,0,0,.12);}
@@ -195,7 +196,7 @@
   .credit-logo{display:block;width:fit-content;margin:18px auto 0;color:#44444a;border:0;transition:color .2s,opacity .2s;opacity:.85}
   .credit-logo:hover{color:var(--ink);opacity:1}
   .credit-logo svg{display:block;width:26px;height:26px}
-  @media(prefers-color-scheme:dark){.credit-logo{color:#b0b0b5}}
+  @media (prefers-color-scheme:dark) and (not all){.credit-logo{color:#b0b0b5}}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .finep-body{font-size:11.5px;line-height:1.6;color:var(--ink2);padding:4px 2px 2px;animation:pop .35s ease}
   .finep-body p{margin-bottom:8px} .finep-body b{color:var(--ink);font-weight:600}
@@ -787,5 +788,6 @@ try{if(/exemplo|preview/i.test(location.hash+location.search)){const demo={id:"F
 try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){const v=document.querySelector(".bg-video");if(v){v.pause();v.removeAttribute("autoplay");}}}catch(e){}
 </script>
 <script>(function(){var v=document.querySelector(".bg-video");if(!v)return;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;}catch(e){}v.muted=true;v.defaultMuted=true;v.setAttribute("muted","");v.playsInline=true;v.addEventListener("playing",function(){v.classList.add("on")});function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}go();document.addEventListener("visibilitychange",function(){if(!document.hidden)go()});["touchstart","click","scroll"].forEach(function(t){window.addEventListener(t,function h(){go();if(!v.paused)window.removeEventListener(t,h)},{passive:true})});})();</script>
+<script>(function(){var d=document.documentElement;function L(){if(d.getAttribute("data-theme")!=="light")d.setAttribute("data-theme","light");}L();try{new MutationObserver(L).observe(d,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}})();</script>
 </body>
 </html>

@@ -410,7 +410,7 @@
           <p class="finep-h">Privacidade</p>
           <p>As respostas ficam guardadas só neste navegador, no teu dispositivo. Nada é enviado para lado nenhum e só tu lhes acedes. Cada resultado pode ser descarregado para guardares.</p>
           <p class="finep-h">Créditos</p>
-          <p>Mentor do projeto, engenheiro e criador da primeira versão deste questionário: <b>Francisco Alexandre Jorge</b>.</p>
+          <p>Mentor do projeto e criador da primeira versão deste questionário: <b>Francisco Alexandre Jorge</b>, licenciado em Gestão de Recursos Humanos pela Universidade de Humanidades e Tecnologias de Lisboa, técnico especialista em Sistemas de Gestão da Qualidade e formador de formadores.</p>
           <p>Animação de fundo: "Endless animation of flying bubbles", de Aleksei Vasileika.</p>
           <p>Criado e desenvolvido por <a href="https://www.fffdesignassembly.com" target="_blank" rel="noopener"><b>FFF Design Assembly</b></a>.</p>
         </div>
@@ -676,7 +676,13 @@ function renderStep(){
     let h='<div class="opts">';
     q.o.forEach((txt,i)=>{h+='<button class="opt'+(state.answers[cur.q]===i?" sel":"")+'" data-i="'+i+'"><span class="key">'+String.fromCharCode(97+i)+'</span><span>'+escapeHtml(txt)+'</span></button>';});
     body.innerHTML=h+'</div>';
-    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{state.answers[cur.q]=+b.dataset.i;persist();body.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));const f=document.getElementById("fwdBtn");if(f.style.visibility==="hidden"){f.style.visibility="visible";f.classList.remove("appear");void f.offsetWidth;f.classList.add("appear");}});
+    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(_busy)return;
+      state.answers[cur.q]=+b.dataset.i;persist();
+      body.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));
+      const at=state.slide;clearTimeout(window.__autoT);
+      window.__autoT=setTimeout(()=>{if(!_busy&&state.slide===at&&SLIDES[at].t==="q"&&state.answers[SLIDES[at].q]!=null)goTo(at+1,1);},360);
+    });
     anim();
   } else if(cur.t==="part2"){
     document.getElementById("progLabel").textContent="Bloco 3 · Opcional";
@@ -730,12 +736,12 @@ function nudgeFwd(){
   playNudge();
 }
 function nextStep(){
-  if(_busy)return;
+  if(_busy)return;clearTimeout(window.__autoT);
   const cur=SLIDES[state.slide];
   if(cur.t==="q"&&state.answers[cur.q]==null){nudgeFwd();return;}
   if(state.slide<SLIDES.length-1)goTo(state.slide+1,1); else finish();
 }
-function prevStep(){if(_busy)return;if(state.slide>0)goTo(state.slide-1,-1);else homeToStart();}
+function prevStep(){if(_busy)return;clearTimeout(window.__autoT);if(state.slide>0)goTo(state.slide-1,-1);else homeToStart();}
 function homeToStart(){const hasProg=state.slide>0||Object.keys(state.answers||{}).length>0;if(hasProg&&!confirm("Voltar ao início? As respostas deste questionário não serão guardadas."))return;resetToStart();}
 
 /* ===================== PONTUAÇÃO ===================== */

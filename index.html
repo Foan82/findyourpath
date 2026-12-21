@@ -113,14 +113,34 @@
   .opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
   .opt.sel .key{background:var(--accent);border-color:var(--accent);color:#fff}
 
-  .p2intro{font-size:15px;color:var(--ink2);margin-bottom:8px}
-  .p2row{padding:16px 0 14px}
-  .p2row+.p2row{margin-top:10px}
-  .p2row .q{font-size:14.5px;font-weight:500;margin-bottom:11px}
-  .p2seg{display:flex;gap:8px}
-  .p2seg button{flex:1;padding:11px 6px;border-radius:10px;font-size:13px;font-weight:600;background:var(--bg2);border:1.5px solid var(--line);color:var(--ink2);transition:all .15s}
-  .p2seg button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));color:var(--ink)}
-
+  .p2intro{font-size:15px;color:var(--ink2);margin-bottom:14px}
+  .p2grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vt{--mid:color-mix(in srgb,var(--accent) 28%,var(--card));position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:12px 13px 13px;min-height:112px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .5s ease,box-shadow .5s ease,transform .15s ease}
+  .vt:active{transform:scale(.985)}
+  .vt>*{position:relative;z-index:1}
+  .vt::before,.vt::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease}
+  .vt::before{background:var(--mid)}
+  .vt::after{background:var(--accent)}
+  .vt.s1::before,.vt.s2::before,.vt.s2::after{opacity:1}
+  .vt.s1,.vt.s2{border-color:var(--accent)}
+  .vt.s2{box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .vt b{font-size:14.5px;font-weight:600;line-height:1.2;transition:color .6s ease}
+  .vt .cd{display:none;font-size:13px;line-height:1.38;color:var(--ink2);transition:color .6s ease}
+  .vt.s2 b,.vt.s2 .cd{color:#fff}
+  .vt .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .vt .ic{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);transition:background .55s ease,color .55s ease}
+  .vt .ic svg{width:60%;height:60%}
+  .vt.s1 .ic{background:color-mix(in srgb,var(--card) 70%,transparent)}
+  .vt.s2 .ic{background:rgba(255,255,255,.24);color:#fff}
+  .vt .wrd{display:grid;justify-items:start;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--accent);opacity:0;transition:opacity .45s ease,color .5s ease}
+  .vt.s1 .wrd,.vt.s2 .wrd{opacity:1}
+  .vt.s2 .wrd{color:#fff}
+  .vt .wrd i{grid-area:1/1;font-style:normal;transition:opacity .4s ease,transform .45s cubic-bezier(.3,.7,.3,1)}
+  .vt .wrd i:last-child{opacity:0;transform:translateY(5px)}
+  .vt.s2 .wrd i:first-child{opacity:0;transform:translateY(-5px)}
+  .vt.s2 .wrd i:last-child{opacity:1;transform:none}
+  @media (min-width:640px){.p2grid{grid-template-columns:repeat(3,1fr);gap:12px}.vt{padding:16px;min-height:158px}.vt b{font-size:15.5px}.vt .cd{display:block}.vt .ic{width:40px;height:40px}.vt .wrd{position:absolute;z-index:1;top:16px;right:16px;height:40px;align-items:center;justify-items:end;margin:0;font-size:11.5px}}
+  @media (prefers-reduced-motion:reduce){.vt,.vt *,.vt::before,.vt::after{transition:none}}
 
   .res-head{text-align:center;margin-bottom:8px}
   .res-id{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);padding:6px 13px;border-radius:999px;margin-bottom:16px}
@@ -133,6 +153,54 @@
   .res-mascot img{position:relative;width:100%;height:100%;object-fit:contain;animation:mascotIn .7s cubic-bezier(.2,.9,.3,1.2) both, mascotFloat 4.5s ease-in-out .7s infinite}
   @keyframes mascotIn{from{opacity:0;transform:scale(.7) translateY(14px)}to{opacity:1;transform:none}}
   @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  /* pesquisa por distrito e concelho */
+  .csel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .csel label span{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+  @media (max-width:480px){.csel{grid-template-columns:1fr}}
+  .srows{margin-top:2px}
+  .srow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .srow:last-child{border-bottom:0}
+  .srow b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+  .srow span{display:block;font-size:13px;line-height:1.4;color:var(--ink2);margin-top:2px}
+  .srow a{flex:none;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+  .srow a:hover{text-decoration:underline;text-underline-offset:3px}
+  .snote{font-size:13px;line-height:1.5;color:var(--ink2);margin:10px 0 0}
+  .more{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+  .more.solo{margin-top:0;padding-top:0;border-top:0}
+  .more b{display:block;font-size:15.5px;letter-spacing:-.01em}
+  .more span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink2);margin:3px 0 13px}
+  a.aigo{display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .btn.appear{animation:btnIn .32s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes btnIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.btn.appear{animation:none}}
+  /* transições do questionário */
+  #screen-q .card{position:relative;overflow:hidden}
+  #qWrap.out{opacity:0;transform:translateX(var(--dx,-18px));transition:opacity .15s ease,transform .15s ease}
+  #qWrap.in{animation:qIn .34s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes qIn{from{opacity:0;transform:translateX(var(--dx,22px))}to{opacity:1;transform:none}}
+  #qWrap.in .opt,#qWrap.in .vt{animation:optIn .36s cubic-bezier(.22,.61,.36,1) both}
+  #qWrap.in .opt:nth-child(2),#qWrap.in .vt:nth-of-type(2){animation-delay:.05s}
+  #qWrap.in .opt:nth-child(3),#qWrap.in .vt:nth-of-type(3){animation-delay:.1s}
+  #qWrap.in .opt:nth-child(4),#qWrap.in .vt:nth-of-type(4){animation-delay:.15s}
+  #qWrap.in .vt:nth-of-type(5){animation-delay:.2s}
+  #qWrap.in .vt:nth-of-type(6){animation-delay:.25s}
+  @keyframes optIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .opts.need .opt{animation:needPulse .55s ease}
+  @keyframes needPulse{40%{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}}
+  .blockintro{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:var(--card);cursor:pointer;animation:biIn .28s ease both}
+  .blockintro[hidden]{display:none}
+  .blockintro.bye{animation:biOut .26s ease both}
+  .blockintro .bn{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);animation:biUp .45s both}
+  .blockintro .bt{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:10px 0 8px;animation:biUp .5s .07s both}
+  .blockintro .bs{font-size:15px;line-height:1.4;color:var(--ink2);max-width:30ch;animation:biUp .5s .14s both}
+  .blockintro .bd{display:flex;gap:8px;margin-top:22px;animation:biUp .5s .2s both}
+  .blockintro .bd i{width:28px;height:6px;border-radius:99px;background:var(--line)}
+  .blockintro .bd i.on{background:var(--accent)}
+  @keyframes biIn{from{opacity:0}to{opacity:1}}
+  @keyframes biOut{to{opacity:0;transform:scale(1.03)}}
+  @keyframes biUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){#qWrap.in,#qWrap.in .opt,#qWrap.in .vt,.blockintro,.blockintro *{animation:none}#qWrap.out{transition:none}}
   @media (prefers-reduced-motion:reduce){.res-mascot img{animation:none}}
   @property --mixc{syntax:'<color>';inherits:true;initial-value:#ef7ab3}
   .mixroot{animation:mixC 9s ease-in-out infinite}
@@ -353,9 +421,10 @@
         <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
       </div>
       <div class="card">
-        <span class="block-tag" id="blockTag"></span>
+        <div id="qWrap"><span class="block-tag" id="blockTag"></span>
         <div class="q-title" id="qTitle"></div>
-        <div id="qBody"></div>
+        <div id="qBody"></div></div>
+        <div class="blockintro" id="blockIntro" hidden></div>
       </div>
       <div class="btnrow"><button class="btn btn-ghost" id="backBtn" onclick="prevStep()">← Voltar</button><button class="btn btn-primary" id="fwdBtn" onclick="nextStep()">Avançar →</button></div>
     </div>
@@ -389,12 +458,12 @@ const QUESTIONS=[
 ];
 // Parte 2: 6 micro-afirmações, uma por tipo RIASEC (0 Nada / 1 Às vezes / 2 Muito)
 const PART2=[
-  {k:"R",t:"Mexer com as mãos: construir, montar ou reparar coisas."},
-  {k:"I",t:"Investigar e perceber como as coisas funcionam, resolver problemas difíceis."},
-  {k:"A",t:"Criar e expressar‑me: desenho, escrita, música, vídeo, design."},
-  {k:"S",t:"Ajudar, ensinar e estar com pessoas."},
-  {k:"E",t:"Liderar, convencer, vender ou pôr ideias de pé."},
-  {k:"C",t:"Organizar, trabalhar com números e manter tudo certo e arrumado."}
+  {k:"R",n:"Construir e reparar",t:"Mexer com as mãos: construir, montar ou reparar coisas.",ic:"<path d=\"M14.5 6.5a4 4 0 0 0-5.2 5.2L3.5 17.5v3h3l5.8-5.8a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z\"/>"},
+  {k:"I",n:"Investigar",t:"Perceber como as coisas funcionam e resolver problemas difíceis.",ic:"<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.2-4.2\"/>"},
+  {k:"A",n:"Criar",t:"Desenho, escrita, música, vídeo, design.",ic:"<path d=\"M4 20c2.5 0 4-1.5 4-4l9.5-9.5a2.1 2.1 0 0 1 3 3L11 19c-2 0-3 1-7 1z\"/><path d=\"m15 8 3 3\"/>"},
+  {k:"S",n:"Ajudar e ensinar",t:"Estar com pessoas, apoiar e explicar.",ic:"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17.5\" cy=\"9.5\" r=\"2.4\"/><path d=\"M16.5 14.3c2.6.3 4.5 2.5 4.5 5.2\"/>"},
+  {k:"E",n:"Liderar e convencer",t:"Vender, convencer ou pôr ideias de pé.",ic:"<path d=\"M4 10v4h3l8 4V6l-8 4z\"/><path d=\"M18 9.5a3.5 3.5 0 0 1 0 5\"/><path d=\"M8 14v4\"/>"},
+  {k:"C",n:"Organizar",t:"Trabalhar com números e manter tudo certo e arrumado.",ic:"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4.5V3.5h6v1\"/><path d=\"m8.5 11 1.5 1.5 3-3\"/><path d=\"M8.5 16.5h7\"/>"}
 ];
 const P2LABELS=["Nada","Às vezes","Muito"];
 
@@ -465,41 +534,88 @@ function trackSchools(code,freg){
   }));
   return {here,others};
 }
-function schoolsSection(pk,viaKey,sit,freg){
-  let inner="";const mixS=!!(window.__rec&&isMix(window.__rec));const pcol=mixS?"var(--mixc)":PROFILES[pk].color;
-  if(viaKey==="superior"){
-    const code=mixS?["CSE","AV"]:CH_CODE[pk];
-    const {here,others}=trackSchools(code,freg);
-    inner='';
-    if(here.length) inner+='<div class="mini"><div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+svgIcon('<path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M10 21v-4h4v4"/>',15)+' Na tua freguesia ·'+escapeHtml(FREG_NAME[freg]||"")+'</div><div class="taglist">'+here.map(s=>'<span class="tag">'+escapeHtml(s.n)+' · '+escapeHtml(s.loc)+'</span>').join("")+'</div></div>';
-    if(freg==="f5") inner+='<div class="mini"><div style="font-size:13.5px;color:var(--ink2)">Barcarena não tem secundário próprio; as escolas mais próximas ficam em Oeiras, Porto Salvo e Queijas.</div></div>';
-    inner+='<div class="mini"><div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+svgIcon('<path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M10 21v-4h4v4"/>',15)+' '+(here.length?"Noutras freguesias de Oeiras":"Em Oeiras")+'</div><div class="taglist">'+others.map(s=>'<span class="tag">'+escapeHtml(s.n)+' · '+escapeHtml(s.loc)+'</span>').join("")+'</div></div>';
-    inner+='<div class="mini"><div class="mh"><span class="dot" style="background:var(--ink2)"></span>'+svgIcon('<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',15)+' Arredores</div><div style="font-size:13.5px;line-height:1.5;color:var(--ink2)">'+escapeHtml(ARRED_SEC)+'</div></div>';
-  } else {
-    const list=mixS?MIX.profOeiras:(PROF_OEIRAS[pk]||[]);
-    inner='<div class="mini"><div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+svgIcon('<path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M10 21v-4h4v4"/>',15)+' Cursos profissionais em Oeiras</div><div class="plist">'+list.map(s=>'<div>• '+escapeHtml(s)+'</div>').join("")+'</div></div>';
-    inner+='<div class="mini"><div class="mh"><span class="dot" style="background:var(--ink2)"></span>'+svgIcon('<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',15)+' Arredores</div><div style="font-size:13.5px;line-height:1.5;color:var(--ink2)">'+escapeHtml(mixS?MIX.arredProf:(ARRED_PROF[pk]||""))+'</div></div>';
-    if(viaKey==="mista") inner+='<div class="mini"><div style="font-size:13.5px;color:var(--ink2)">Para manter a porta aberta ao Superior, um <b>CTeSP</b> (politécnicos da região de Lisboa) permite seguir depois para licenciatura.</div></div>';
-  }
-  if(sit==="terminou") inner+='<div class="mini"><div style="font-size:13.5px;color:var(--ink2)">Já terminaste o Secundário: vê também <b>CTeSP</b> e licenciaturas na região de Lisboa, e a formação de adultos do <b>IEFP</b>.</div></div>';
-  const opt=(v,t)=>'<option value="'+v+'"'+(freg===v?" selected":"")+'>'+t+'</option>';
-  const fsel='<div class="mini" style="padding-bottom:14px"><div class="mh" style="margin-bottom:9px"><span class="dot" style="background:var(--accent)"></span>A tua freguesia (para ver escolas mais perto)</div><select class="selecto" onchange="updateFreg(this.value)">'
-    +'<option value=""'+(freg?"":" selected")+'>Todo o concelho de Oeiras</option>'
-    +opt("f1","Oeiras, S. Julião, Paço de Arcos, Caxias")+opt("f2","Carnaxide e Queijas")
-    +opt("f3","Algés, Linda‑a‑Velha, Cruz Quebrada/Dafundo")+opt("f4","Porto Salvo")
-    +opt("f5","Barcarena")+opt("fora","Fora de Oeiras / arredores")
-    +'</select></div>';
-  return '<div class="section-label">Escolas na tua zona (Oeiras e arredores)</div>'+fsel+inner;
+const HE=[
+  {n:"Instituto Superior Técnico · Campus Oeiras",loc:"Taguspark, Porto Salvo",z:"o",a:"engenharias e informática",p:"RI"},
+  {n:"Atlântica – Instituto Universitário",loc:"Barcarena",z:"o",a:"gestão, engenharia, saúde e nutrição; também tem CTeSP",p:"RISEC"},
+  {n:"Faculdade de Motricidade Humana (ULisboa)",loc:"Cruz Quebrada",z:"o",a:"desporto, dança, reabilitação psicomotora e ergonomia",p:"RASE"},
+  {n:"Escola Superior Náutica Infante D. Henrique",loc:"Paço de Arcos",z:"o",a:"pilotagem, engenharias marítimas, gestão portuária e logística",p:"REC"},
+  {n:"NOVA SBE",loc:"Carcavelos",z:"c",a:"economia e gestão",p:"IEC"},
+  {n:"Escola Superior de Hotelaria e Turismo do Estoril",loc:"Estoril",z:"c",a:"turismo, hotelaria e restauração",p:"SE"},
+  {n:"Escola Superior de Saúde do Alcoitão",loc:"Alcabideche",z:"c",a:"fisioterapia, terapia da fala e terapia ocupacional",p:"IS"}
+];
+const HE_LX={R:"Técnico (Alameda), FCT NOVA (Caparica) e ISEL, nas engenharias e tecnologia.",
+  I:"Faculdade de Ciências (ULisboa), FCT NOVA e as faculdades de Medicina e Farmácia, em ciências e saúde.",
+  A:"Belas‑Artes e Arquitetura (ULisboa) e as escolas superiores de comunicação, teatro e cinema, música e dança.",
+  S:"Faculdade de Psicologia e Instituto de Educação (ULisboa), Escola Superior de Educação e escolas de enfermagem e saúde.",
+  E:"ISEG (ULisboa), Iscte e Católica, em gestão, economia e marketing.",
+  C:"ISEG (ULisboa), Iscte e ISCAL, em contabilidade, finanças e gestão."};
+const DGES='<a href="https://www.dges.gov.pt" target="_blank" rel="noopener" style="color:inherit;font-weight:600">site da DGES</a>';
+const CONC={"Aveiro":["Águeda","Albergaria-a-Velha","Anadia","Arouca","Aveiro","Castelo de Paiva","Espinho","Estarreja","Ílhavo","Mealhada","Murtosa","Oliveira de Azeméis","Oliveira do Bairro","Ovar","Santa Maria da Feira","São João da Madeira","Sever do Vouga","Vagos","Vale de Cambra"],"Beja":["Aljustrel","Almodôvar","Alvito","Barrancos","Beja","Castro Verde","Cuba","Ferreira do Alentejo","Mértola","Moura","Odemira","Ourique","Serpa","Vidigueira"],"Braga":["Amares","Barcelos","Braga","Cabeceiras de Basto","Celorico de Basto","Esposende","Fafe","Guimarães","Póvoa de Lanhoso","Terras de Bouro","Vieira do Minho","Vila Nova de Famalicão","Vila Verde","Vizela"],"Bragança":["Alfândega da Fé","Bragança","Carrazeda de Ansiães","Freixo de Espada à Cinta","Macedo de Cavaleiros","Miranda do Douro","Mirandela","Mogadouro","Torre de Moncorvo","Vila Flor","Vimioso","Vinhais"],"Castelo Branco":["Belmonte","Castelo Branco","Covilhã","Fundão","Idanha-a-Nova","Oleiros","Penamacor","Proença-a-Nova","Sertã","Vila de Rei","Vila Velha de Ródão"],"Coimbra":["Arganil","Cantanhede","Coimbra","Condeixa-a-Nova","Figueira da Foz","Góis","Lousã","Mira","Miranda do Corvo","Montemor-o-Velho","Oliveira do Hospital","Pampilhosa da Serra","Penacova","Penela","Soure","Tábua","Vila Nova de Poiares"],"Évora":["Alandroal","Arraiolos","Borba","Estremoz","Évora","Montemor-o-Novo","Mora","Mourão","Portel","Redondo","Reguengos de Monsaraz","Vendas Novas","Viana do Alentejo","Vila Viçosa"],"Faro":["Albufeira","Alcoutim","Aljezur","Castro Marim","Faro","Lagoa (Algarve)","Lagos","Loulé","Monchique","Olhão","Portimão","São Brás de Alportel","Silves","Tavira","Vila do Bispo","Vila Real de Santo António"],"Guarda":["Aguiar da Beira","Almeida","Celorico da Beira","Figueira de Castelo Rodrigo","Fornos de Algodres","Gouveia","Guarda","Manteigas","Mêda","Pinhel","Sabugal","Seia","Trancoso","Vila Nova de Foz Côa"],"Leiria":["Alcobaça","Alvaiázere","Ansião","Batalha","Bombarral","Caldas da Rainha","Castanheira de Pera","Figueiró dos Vinhos","Leiria","Marinha Grande","Nazaré","Óbidos","Pedrógão Grande","Peniche","Pombal","Porto de Mós"],"Lisboa":["Alenquer","Amadora","Arruda dos Vinhos","Azambuja","Cadaval","Cascais","Lisboa","Loures","Lourinhã","Mafra","Odivelas","Oeiras","Sintra","Sobral de Monte Agraço","Torres Vedras","Vila Franca de Xira"],"Portalegre":["Alter do Chão","Arronches","Avis","Campo Maior","Castelo de Vide","Crato","Elvas","Fronteira","Gavião","Marvão","Monforte","Nisa","Ponte de Sor","Portalegre","Sousel"],"Porto":["Amarante","Baião","Felgueiras","Gondomar","Lousada","Maia","Marco de Canaveses","Matosinhos","Paços de Ferreira","Paredes","Penafiel","Porto","Póvoa de Varzim","Santo Tirso","Trofa","Valongo","Vila do Conde","Vila Nova de Gaia"],"Santarém":["Abrantes","Alcanena","Almeirim","Alpiarça","Benavente","Cartaxo","Chamusca","Constância","Coruche","Entroncamento","Ferreira do Zêzere","Golegã","Mação","Ourém","Rio Maior","Salvaterra de Magos","Santarém","Sardoal","Tomar","Torres Novas","Vila Nova da Barquinha"],"Setúbal":["Alcácer do Sal","Alcochete","Almada","Barreiro","Grândola","Moita","Montijo","Palmela","Santiago do Cacém","Seixal","Sesimbra","Setúbal","Sines"],"Viana do Castelo":["Arcos de Valdevez","Caminha","Melgaço","Monção","Paredes de Coura","Ponte da Barca","Ponte de Lima","Valença","Viana do Castelo","Vila Nova de Cerveira"],"Vila Real":["Alijó","Boticas","Chaves","Mesão Frio","Mondim de Basto","Montalegre","Murça","Peso da Régua","Ribeira de Pena","Sabrosa","Santa Marta de Penaguião","Valpaços","Vila Pouca de Aguiar","Vila Real"],"Viseu":["Armamar","Carregal do Sal","Castro Daire","Cinfães","Lamego","Mangualde","Moimenta da Beira","Mortágua","Nelas","Oliveira de Frades","Penalva do Castelo","Penedono","Resende","Santa Comba Dão","São João da Pesqueira","São Pedro do Sul","Sátão","Sernancelhe","Tabuaço","Tarouca","Tondela","Vila Nova de Paiva","Viseu","Vouzela"],"Açores":["Angra do Heroísmo","Calheta (Açores)","Corvo","Horta","Lagoa (Açores)","Lajes das Flores","Lajes do Pico","Madalena","Nordeste","Ponta Delgada","Povoação","Praia da Vitória","Ribeira Grande","Santa Cruz da Graciosa","Santa Cruz das Flores","São Roque do Pico","Velas","Vila do Porto","Vila Franca do Campo"],"Madeira":["Calheta (Madeira)","Câmara de Lobos","Funchal","Machico","Ponta do Sol","Porto Moniz","Porto Santo","Ribeira Brava","Santa Cruz","Santana","São Vicente"]};
+function concOpts(sel){return Object.keys(CONC).map(d=>'<optgroup label="'+d+'">'+CONC[d].map(c=>'<option'+(c===sel?' selected':'')+'>'+c+'</option>').join("")+'</optgroup>').join("");}
+function distOf(c){for(const d in CONC)if(CONC[d].indexOf(c)>=0)return d;return "";}
+function concName(c){return c.replace(/\s*\(.*\)$/,"");}
+// Modelo do pedido de pesquisa. O texto é fixo; só mudam os campos preenchidos com o resultado do questionário. Não inclui o nome.
+function askText(rec,conc){
+  const pk=rec.dominante[0], mix=isMix(rec), via=rec.via, sit=rec.situacao, area=mix?MIX.area:AREAS[pk];
+  const d=distOf(conc), zona='concelho de '+concName(conc)+(d?((d==="Açores"||d==="Madeira")?', Região Autónoma d'+(d==="Açores"?'os Açores':'a Madeira'):', distrito de '+d):'')+', Portugal';
+  const sup=via==="superior", fim=sit==="terminou";
+  const areas=(sup?area.superior:area.profissional).slice(0,4).join(", ");
+  const situacao=sit==="9ano"?"estou no 9.º ano, a escolher o Secundário":(fim?"já terminei o Secundário":"estou no Secundário");
+  let alvo,colunas,passos,fontes;
+  if(fim&&sup){alvo='universidades e politécnicos com licenciaturas em '+areas;colunas='instituição, curso, localidade, provas de ingresso, nota do último colocado, site oficial e link do Google Maps';passos='prazos de candidatura e bolsas de estudo';fontes='DGES e sites das instituições';}
+  else if(fim){alvo='instituições com CTeSP e formação de adultos do IEFP em '+areas;colunas='instituição, curso, duração, localidade, contacto, site oficial e link do Google Maps';passos='como e quando me candidatar';fontes='DGES, IEFP e sites das instituições';}
+  else if(sup){alvo='escolas secundárias com o curso Científico-Humanístico de '+(mix?TRACK_NAME.CSE+' ou '+TRACK_NAME.AV:TRACK_NAME[CH_CODE[pk]]);colunas='escola, localidade, cursos disponíveis, contacto, site oficial e link do Google Maps';passos='datas e modo de matrícula';fontes='Portal das Matrículas, InfoEscolas e sites das escolas e da câmara municipal';}
+  else{alvo='escolas com cursos profissionais de '+areas;colunas='escola, curso, localidade, contacto, site oficial e link do Google Maps';passos='como e quando me candidatar'+(via==="mista"?' e como seguir depois para o Ensino Superior':'');fontes='ANQEP, Portal das Matrículas e sites das escolas e da câmara municipal';}
+  return 'Age como um orientador escolar e vocacional em Portugal, rigoroso e claro, a falar com um jovem.\n\n'
+    +'Contexto: fiz um questionário de orientação vocacional (modelo RIASEC). Perfil: '+profTitle(rec)+'. Situação: '+situacao+'. Via preferida: '+VIA[via].name+'. Áreas de interesse: '+areas+'. Zona: '+zona+'.\n\n'
+    +'Tarefa: encontra '+alvo+' nesse concelho e, se forem poucas, nos concelhos vizinhos.\n\n'
+    +'Formato da resposta:\n1. Resumo em duas frases.\n2. Tabela com '+colunas+'.\n3. Próximos passos: '+passos+'.\n\n'
+    +'Regras: usa só informação confirmada em fontes oficiais ('+fontes+') e mostra o link de cada fonte. Moradas e contactos só se constarem nesses sites. Não inventes: se não confirmares um dado, escreve "não confirmado". Dá prioridade ao ano letivo mais recente. Responde em português de Portugal, com linguagem simples.';
 }
-function updateFreg(v){
+function askUrl(rec,conc){return "https://www.google.com/search?udm=50&hl=pt-PT&q="+encodeURIComponent(askText(rec,conc));}
+function mapUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
+function srow(title,sub,mapq){return '<div class="srow"><div><b>'+escapeHtml(title)+'</b>'+(sub?'<span>'+escapeHtml(sub)+'</span>':'')+'</div><a href="'+mapUrl(mapq)+'" target="_blank" rel="noopener">Mapa ↗</a></div>';}
+function schoolsSection(pk,viaKey,sit){
+  const rec=window.__rec||{}, conc=rec.concelho||"Oeiras", oe=conc==="Oeiras", dist=distOf(conc)||"Lisboa", cn=escapeHtml(concName(conc));
+  const mixS=!!(window.__rec&&isMix(window.__rec)), pcol=mixS?"var(--mixc)":PROFILES[pk].color, ks=mixS?GK:[pk];
+  const ico=svgIcon('<path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M10 21v-4h4v4"/>',15);
+  let head="", rows="", note="";
+  if(oe){
+    if(sit==="terminou"){
+      head="Em Oeiras";
+      const o=HE.filter(h=>h.z==="o"&&ks.some(k=>h.p.indexOf(k)>=0));
+      rows=o.map(h=>srow(h.n,h.loc+" · "+h.a,h.n+", "+h.loc+", Oeiras")).join("");
+      note=(viaKey==="superior"?'Se procuras uma via mais curta ou uma reconversão, vê também os <b>CTeSP</b> e a formação de adultos do <b>IEFP</b>.':'Um <b>CTeSP</b> (2 anos, em politécnicos) permite seguir para licenciatura. Para reconversão, vê também a formação de adultos do <b>IEFP</b>.')+' Confirma cursos e vagas no '+DGES+'.';
+    } else if(viaKey==="superior"){
+      head="Em Oeiras";
+      const t=trackSchools(mixS?["CSE","AV"]:CH_CODE[pk],"");
+      rows=t.here.concat(t.others).map(s=>srow(s.n,s.loc,s.n+", "+s.loc+", concelho de Oeiras")).join("");
+    } else {
+      head="Cursos profissionais em Oeiras";
+      rows=(mixS?MIX.profOeiras:(PROF_OEIRAS[pk]||[])).map(s=>{const i=s.indexOf(":");return i>0?srow(s.slice(0,i),s.slice(i+1).trim(),s.slice(0,i)+", Oeiras"):srow(s,"",s+", Oeiras");}).join("");
+      if(viaKey==="mista") note='Para manter a porta aberta ao Superior, um <b>CTeSP</b> permite seguir depois para licenciatura.';
+    }
+  }
+  const more='<div class="more'+(oe?'':' solo')+'"><b>'+(oe?'Ver mais em '+cn:'Explorar '+cn+' em detalhe')+'</b><span>Escolas, cursos, moradas e datas, já filtrados pelo teu perfil.</span>'
+    +'<a class="btn btn-ghost btn-wide aigo" href="'+askUrl(rec,conc)+'" target="_blank" rel="noopener">'+(oe?'Ver mais em detalhe':'Ver escolas e cursos')+' →</a></div>';
+  const resp='<div class="mini resp">'+(oe?'<div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+ico+' '+head+'</div><div class="srows">'+rows+'</div>'+(note?'<p class="snote">'+note+'</p>':''):'')+more+'</div>';
+  const dsel=Object.keys(CONC).map(d=>'<option'+(d===dist?' selected':'')+'>'+d+'</option>').join("");
+  const csel=CONC[dist].map(c=>'<option'+(c===conc?' selected':'')+'>'+c+'</option>').join("");
+  const sel='<div class="mini"><div class="csel"><label><span>Distrito</span><select class="selecto" onchange="updateDistrito(this.value)">'+dsel+'</select></label><label><span>Concelho</span><select class="selecto" onchange="updateConcelho(this.value)">'+csel+'</select></label></div></div>';
+  return '<div class="section-label">'+(sit==="terminou"?'Onde estudar a seguir':'Onde estudar')+'</div>'+sel+resp;
+}
+function updateDistrito(d){
+  const l=CONC[d]||[];
+  updateConcelho(l.indexOf(d)>=0?d:(d==="Açores"?"Ponta Delgada":(d==="Madeira"?"Funchal":l[0])));
+}
+function updateConcelho(v){
   const rec=window.__rec; if(!rec)return;
-  rec.freguesia=v;
-  try{const all=loadRecords();const i=all.findIndex(r=>r.id===rec.id);if(i>=0){all[i].freguesia=v;localStorage.setItem(K_REC,JSON.stringify(all));}}catch(e){}
+  rec.concelho=v;
+  try{const all=loadRecords();const i=all.findIndex(r=>r.id===rec.id);if(i>=0){all[i].concelho=v;localStorage.setItem(K_REC,JSON.stringify(all));}}catch(e){}
   const w=document.getElementById("schoolsWrap");
-  if(w)w.innerHTML=schoolsSection(rec.dominante[0],rec.via,rec.situacao,v);
+  if(w)w.innerHTML=schoolsSection(rec.dominante[0],rec.via,rec.situacao);
 }
 
-/* ===================== ESTADO ===================== */
 let state={name:"",freguesia:"",slide:0,answers:{},part2:{R:null,I:null,A:null,S:null,E:null,C:null}};
 const SLIDES=[{t:"q",q:0},{t:"q",q:1},{t:"q",q:2},{t:"q",q:3},{t:"q",q:4},{t:"q",q:5},{t:"q",q:6},{t:"part2"}];
 const K_REC="fq_records_v3",K_CNT="fq_counter_v3",K_PROG="fq_progress_v1";
@@ -539,6 +655,7 @@ function startQuiz(){
   document.getElementById("screen-res").classList.add("hidden");
   document.getElementById("screen-q").classList.remove("hidden");
   renderStep();
+  _busy=true;document.getElementById("qWrap").classList.add("out");showBlockIntro(0,()=>enterStep(1));
 }
 function renderStep(){
   const cur=SLIDES[state.slide];
@@ -546,7 +663,7 @@ function renderStep(){
   document.getElementById("progPct").textContent=Math.round(((state.slide+1)/SLIDES.length)*100)+"%";
   document.getElementById("backBtn").style.visibility=state.slide===0?"hidden":"visible";
   const body=document.getElementById("qBody");
-  const anim=()=>{const c=document.querySelector("#screen-q .card");c.style.animation="none";void c.offsetWidth;c.style.animation="";};
+  const anim=()=>{};
 
   if(cur.t==="q"){
     const q=QUESTIONS[cur.q];
@@ -556,51 +673,66 @@ function renderStep(){
     let h='<div class="opts">';
     q.o.forEach((txt,i)=>{h+='<button class="opt'+(state.answers[cur.q]===i?" sel":"")+'" data-i="'+i+'"><span class="key">'+String.fromCharCode(97+i)+'</span><span>'+escapeHtml(txt)+'</span></button>';});
     body.innerHTML=h+'</div>';
-    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{state.answers[cur.q]=+b.dataset.i;persist();renderStep();setTimeout(nextStep,220);});
+    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{state.answers[cur.q]=+b.dataset.i;persist();body.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));const f=document.getElementById("fwdBtn");if(f.style.visibility==="hidden"){f.style.visibility="visible";f.classList.remove("appear");void f.offsetWidth;f.classList.add("appear");}});
     anim();
   } else if(cur.t==="part2"){
     document.getElementById("progLabel").textContent="Bloco 3 · Opcional";
     document.getElementById("blockTag").textContent="Bloco 3 · Aptidões e preferências (opcional)";
-    document.getElementById("qTitle").textContent="O quanto te identificas com cada uma?";
-    let h='<p class="p2intro">Este bloco é opcional. Em cada frase, escolhe o que tem mais a ver contigo. Se preferires, podes avançar sem responder.</p>';
-    PART2.forEach(it=>{
-      h+='<div class="p2row"><div class="q">'+escapeHtml(it.t)+'</div><div class="p2seg" data-k="'+it.k+'">';
-      P2LABELS.forEach((lb,v)=>{h+='<button data-v="'+v+'" class="'+(state.part2[it.k]===v?"on":"")+'">'+lb+'</button>';});
-      h+='</div></div>';
+    document.getElementById("qTitle").textContent="O que gostas de fazer? "+(matchMedia("(hover:none)").matches?"Toca":"Clica")+" uma ou duas vezes.";
+    const SV=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+    const LV=["sem resposta","às vezes","muito"];
+    let h='<p class="p2intro">Este bloco é opcional: podes avançar sem responder.</p><div class="p2grid">';
+    PART2.forEach(it=>{const v=state.part2[it.k]||0;
+      h+='<button type="button" class="vt'+(v?" s"+v:"")+'" data-k="'+it.k+'" aria-label="'+escapeHtml(it.n)+': '+LV[v]+'"><span class="hd"><span class="ic">'+SV(it.ic)+'</span></span><b>'+escapeHtml(it.n)+'</b><span class="wrd"><i>Às vezes</i><i>Muito</i></span><span class="cd">'+escapeHtml(it.t)+'</span></button>';
     });
-    h+='<button class="btn btn-primary btn-wide" id="p2next" style="margin-top:20px" onclick="nextStep()">Ver o meu resultado</button>';
-    body.innerHTML=h;
-    body.querySelectorAll(".p2seg").forEach(seg=>{
-      const k=seg.dataset.k;
-      seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-        state.part2[k]=+b.dataset.v;
-        seg.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
-        b.classList.add("on");
-        document.getElementById("p2next").disabled=!part2Complete();
-        persist();
-      });
+    body.innerHTML=h+'</div>';
+    body.querySelectorAll(".vt").forEach(b=>b.onclick=()=>{
+      const k=b.dataset.k,v=((state.part2[k]||0)+1)%3;
+      state.part2[k]=v;b.classList.remove("s1","s2");if(v)b.classList.add("s"+v);
+      b.setAttribute("aria-label",b.querySelector("b").textContent+": "+LV[v]);
+      persist();
     });
-    if(part2Complete())document.getElementById("p2next").disabled=false;
     anim();
   }
   const fwd=document.getElementById("fwdBtn");
-  if(cur.t==="q"){
-    fwd.style.display="";
-    fwd.textContent=state.slide===SLIDES.length-1?"Ver o meu resultado":"Avançar →";
-    fwd.disabled=state.answers[cur.q]==null;
-  } else {
-    fwd.style.display="none";
-  }
+  fwd.style.display="";fwd.disabled=false;fwd.classList.remove("appear");
+  fwd.style.visibility=(cur.t==="q"&&state.answers[cur.q]==null)?"hidden":"visible";
+  fwd.textContent=state.slide===SLIDES.length-1?"Ver o meu resultado":"Avançar →";
 }
 function part2Complete(){return true;}
-function nextStep(){
-  const cur=SLIDES[state.slide];
-  if(cur.t==="q"&&state.answers[cur.q]==null)return;
-  if(cur.t==="part2"&&!part2Complete())return;
-  if(state.slide<SLIDES.length-1){state.slide++;persist();renderStep();}
-  else{finish();}
+const BLOCKS=[{t:"Interesses",s:"5 perguntas sobre o que gostas de fazer."},{t:"Via de Ensino",s:"2 perguntas sobre como preferes aprender."},{t:"Aptidões e preferências",s:"Opcional: 6 frases rápidas."}];
+function blockOf(i){return i<5?0:(i<7?1:2);}
+let _busy=false,_biT=null;
+function showBlockIntro(b,done){
+  const el=document.getElementById("blockIntro");
+  el.innerHTML='<div class="bn">Bloco '+(b+1)+' de 3</div><div class="bt">'+BLOCKS[b].t+'</div><div class="bs">'+BLOCKS[b].s+'</div><div class="bd">'+[0,1,2].map(k=>'<i class="'+(k<=b?"on":"")+'"></i>').join("")+'</div>';
+  el.hidden=false;el.classList.remove("bye");
+  let ended=false;
+  const end=()=>{if(ended)return;ended=true;clearTimeout(_biT);el.onclick=null;el.classList.add("bye");setTimeout(()=>{el.hidden=true;el.classList.remove("bye");if(done)done();},250);};
+  el.onclick=end;_biT=setTimeout(end,1600);
 }
-function prevStep(){if(state.slide>0){state.slide--;persist();renderStep();}else{homeToStart();}}
+function enterStep(dir){const w=document.getElementById("qWrap");w.classList.remove("out");w.style.setProperty("--dx",(dir>0?22:-22)+"px");w.classList.remove("in");void w.offsetWidth;w.classList.add("in");_busy=false;}
+function goTo(n,dir){
+  if(_busy)return;_busy=true;
+  const w=document.getElementById("qWrap"), from=state.slide;
+  w.style.setProperty("--dx",(dir>0?-18:18)+"px");w.classList.remove("in");w.classList.add("out");
+  setTimeout(()=>{
+    state.slide=n;persist();renderStep();
+    if(dir>0&&blockOf(n)!==blockOf(from)) showBlockIntro(blockOf(n),()=>enterStep(dir)); else enterStep(dir);
+  },160);
+}
+function nudgeFwd(){
+  const b=document.getElementById("fwdBtn");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),520);
+  const o=document.querySelector("#qBody .opts");if(o){o.classList.remove("need");void o.offsetWidth;o.classList.add("need");}
+  playNudge();
+}
+function nextStep(){
+  if(_busy)return;
+  const cur=SLIDES[state.slide];
+  if(cur.t==="q"&&state.answers[cur.q]==null){nudgeFwd();return;}
+  if(state.slide<SLIDES.length-1)goTo(state.slide+1,1); else finish();
+}
+function prevStep(){if(_busy)return;if(state.slide>0)goTo(state.slide-1,-1);else homeToStart();}
 function homeToStart(){const hasProg=state.slide>0||Object.keys(state.answers||{}).length>0;if(hasProg&&!confirm("Voltar ao início? As respostas deste questionário não serão guardadas."))return;resetToStart();}
 
 /* ===================== PONTUAÇÃO ===================== */
@@ -625,7 +757,7 @@ function scoreLine(rec){return ORD4.map(k=>k+" "+rec.scores[k]).join(" · ")+(re
 function finish(){
   const r=scoreFrom(state.answers,state.part2);
   const via=QUESTIONS[5].map[state.answers[5]]||"superior", sit=QUESTIONS[6].map[state.answers[6]]||"secundario";
-  const rec={v:4,id:nextId(),nome:state.name,freguesia:state.freguesia||"",createdAt:new Date().toISOString(),
+  const rec={v:4,id:nextId(),nome:state.name,freguesia:state.freguesia||"",concelho:"Oeiras",createdAt:new Date().toISOString(),
     answers:{...state.answers},part2:{...state.part2},scores:r.scores,gsub:r.gsub,lead:r.lead,dominante:r.dom,via:via,situacao:sit};
   saveRecord(rec); clearProgress(); renderResult(rec);
 }
@@ -680,7 +812,12 @@ function vizA(rec){
   const col=(k,i)=>{const mxc=k==="G"&&isMix(rec);const ks=mxc?GK:[k==="G"?g[0]:k];return '<div class="col'+(lead.indexOf(k)<0?' dim':'')+'" style="--pc:'+(k==="G"&&isMix(rec)?'var(--mixc)':'var(--'+ks[0]+')')+'"><div class="ms'+(mxc?' mixm':'')+'">'+ks.map(x=>'<img src="'+MASCOTS[x]+'" alt="">').join("")+'</div><div class="bar" style="height:'+Math.round(28+p[k]/mx*140)+'px;animation-delay:'+(i*80)+'ms">'+p[k]+'%</div><div class="nm">'+(k==="G"?gName(rec):PROFILES[k].name)+'</div></div>';};
   return sp+'<div class="vtitle">Os teus interesses</div><div class="vA">'+s.map(col).join("")+'</div>';
 }
-function cursoSection(pk,viaKey,mix){
+function cursoSection(pk,viaKey,mix,sit,list){
+  if(sit==="terminou"){
+    if(viaKey==="superior") return '<div class="vtitle">Próximo passo</div><div class="curso"><div class="ci">'+BOOK+'</div><div><div class="ck">Depois do Secundário</div><div class="cn">Licenciatura em '+escapeHtml((mix?[list[0],list[2]]:list.slice(0,2)).join(" ou "))+'</div><div class="cs">Vê as provas de ingresso e as vagas de cada curso antes de te candidatares. É uma sugestão, não uma obrigação.</div></div></div>';
+    return '<div class="vtitle">Próximo passo</div><div class="curso"><div class="ci">'+TOOL+'</div><div><div class="ck">Via mais curta e prática</div><div class="cn">CTeSP em '+escapeHtml(list[0])+'</div><div class="cs">Curso Técnico Superior Profissional: 2 anos, com estágio, e permite seguir para licenciatura.</div></div></div>'
+      +'<div class="curso alt"><div class="ci">'+BOOK+'</div><div><div class="ck">Reconversão</div><div class="cn">Formação de adultos (IEFP)</div><div class="cs">Cursos para quem já saiu da escola e quer mudar de área ou ganhar uma qualificação.</div></div></div>';
+  }
   const ch=escapeHtml(TRACK_NAME[mix?"CSE":CH_CODE[pk]]);
   const altAV=mix?'<div class="curso alt"><div class="ci">'+BOOK+'</div><div><div class="ck">Alternativa mais criativa</div><div class="cn">'+escapeHtml(TRACK_NAME.AV)+'</div><div class="cs">Se o que mais te puxa é criar: desenho, design e imagem.</div></div></div>':'';
   if(viaKey==="superior"){
@@ -697,17 +834,17 @@ function lower(rec,primary){
     +'<div class="vtitle">O teu caminho</div><div class="steps">'
       +'<div class="step"><div class="n">1</div><div><h4>'+VIA[viaKey].name+'</h4><p>'+VIA[viaKey].desc+'</p></div></div>'
       +'<div class="step"><div class="n">2</div><div><h4>Áreas que combinam contigo</h4><div class="pills">'+list.map(a=>'<span class="pill">'+escapeHtml(a)+'</span>').join("")+'</div></div></div>'
-      +'<div class="step"><div class="n">3</div><div><h4>Onde estudar?</h4><p><a href="#schoolsWrap" class="golink" onclick="event.preventDefault();document.getElementById(\'schoolsWrap\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">Escolhe as escolas da tua zona →</a></p></div></div>'
+      +'<div class="step"><div class="n">3</div><div><h4>Onde estudar?</h4><p><a href="#schoolsWrap" class="golink" onclick="event.preventDefault();document.getElementById(\'schoolsWrap\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+(rec.situacao==="terminou"?"Vê onde estudar perto de ti →":"Escolhe as escolas da tua zona →")+'</a></p></div></div>'
     +'</div>'
     +'<div class="vtitle">Mercado em Portugal</div><div class="stats">'
       +'<div class="stile"><div class="k">Procura</div><div class="v">'+escapeHtml(procV(area.procura))+'</div><div class="s">'+escapeHtml(procS(area.procura))+'</div></div>'
       +'<div class="stile"><div class="k">Salário à entrada</div><div class="v">'+escapeHtml(salNum(area.salario))+'</div><div class="s">por mês, valores de referência</div></div>'
     +'</div>'
     +'<div class="vtitle">As tuas forças</div><div class="forcas">'+primary.forcas.map(f=>'<div class="forca"><i>✓</i>'+escapeHtml(f)+'</div>').join("")+'</div>'
-    +cursoSection(pk,viaKey,isMix(rec))
+    +cursoSection(pk,viaKey,isMix(rec),rec.situacao,list)
     +'</div>'
-    +'<div id="schoolsWrap">'+schoolsSection(pk,viaKey,rec.situacao,rec.freguesia)+'</div>'
-+'<p class="footnote"><b>Como ler isto:</b> o perfil RIASEC descreve os teus interesses, não o teu valor nem o teu limite. Esta é uma orientação de apoio; para uma leitura aprofundada, fala com o teu psicólogo escolar ou orientador. A oferta de cursos muda todos os anos: confirma na <a href="https://educacao.oeiras.pt/escolas/Paginas/default.aspx" target="_blank" rel="noopener">pesquisa de escolas do Portal da Educação de Oeiras</a>, no <a href="https://portaldasmatriculas.edu.gov.pt" target="_blank" rel="noopener">Portal das Matrículas</a> e na própria escola. As escolas de Cascais e Amadora são sugestões de arredores.</p>';
+    +'<div id="schoolsWrap">'+schoolsSection(pk,viaKey,rec.situacao)+'</div>'
++'<p class="footnote"><b>Como ler isto:</b> o perfil RIASEC descreve os teus interesses, não o teu valor nem o teu limite. Esta é uma orientação de apoio; para uma leitura aprofundada, fala com o teu psicólogo escolar ou orientador. A oferta de cursos muda todos os anos: '+(rec.situacao==="terminou"?'confirma no '+DGES+' e em cada instituição.':'confirma na <a href="https://educacao.oeiras.pt/escolas/Paginas/default.aspx" target="_blank" rel="noopener">pesquisa de escolas do Portal da Educação de Oeiras</a>, no <a href="https://portaldasmatriculas.edu.gov.pt" target="_blank" rel="noopener">Portal das Matrículas</a> e na própria escola.')+'</p>';
 }
 function renderResult(rec){
   window.__rec=rec;
@@ -720,7 +857,7 @@ function renderResult(rec){
   document.getElementById("screen-res").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function resetToStart(){clearProgress();nameIn.value="";document.getElementById("screen-res").classList.add("hidden");document.getElementById("screen-q").classList.add("hidden");document.getElementById("screen-start").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function resetToStart(){clearTimeout(_biT);_busy=false;try{document.getElementById("blockIntro").hidden=true;document.getElementById("qWrap").classList.remove("out","in");}catch(e){}clearProgress();nameIn.value="";document.getElementById("screen-res").classList.add("hidden");document.getElementById("screen-q").classList.add("hidden");document.getElementById("screen-start").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
 function persist(){try{localStorage.setItem(K_PROG,JSON.stringify({name:state.name,freguesia:state.freguesia,slide:state.slide,answers:state.answers,part2:state.part2}))}catch(e){}}
 function clearProgress(){try{localStorage.removeItem(K_PROG)}catch(e){}}
 function restoreProgress(){
@@ -732,6 +869,7 @@ function restoreProgress(){
   document.getElementById("screen-start").classList.add("hidden");
   document.getElementById("screen-q").classList.remove("hidden");
   renderStep();
+  _busy=false;document.getElementById("qWrap").classList.remove("out");
 }
 
 /* ===================== ARMAZENAMENTO ===================== */
@@ -759,7 +897,7 @@ function renderRegistos(){
     const domNames=profTitle(r);
     const scLine=scoreLine(r);
     const ans=QUESTIONS.map((q,i)=>{const a=r.answers[i];return a==null?"":'<div class="a"><b>Q'+(i+1)+'</b><span>'+escapeHtml(q.o[a])+'</span></div>';}).join("");
-    return '<div class="rec" id="rec-'+r.id+'"><button class="rec-head" onclick="toggleRec(\''+r.id+'\')"><div class="av" style="background:color-mix(in srgb,'+p.color+' 16%,var(--bg2))"><img src="'+MASCOTS[r.dominante[0]]+'" alt="'+p.name+'"></div><div class="info"><div class="n">'+escapeHtml(r.nome)+' <span style="color:var(--ink2);font-weight:500">· '+r.id+'</span></div><div class="s">'+escapeHtml(domNames)+' · '+VIA[r.via].name+(r.freguesia?' · '+escapeHtml(FREG_NAME[r.freguesia]||""):"")+' · '+ds+'</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rec-body"><div class="rec-body-inner"><div class="kv"><div class="r"><span>Perfil dominante</span><span>'+escapeHtml(domNames)+'</span></div><div class="r"><span>Pontuação RIASEC</span><span>'+scLine+'</span></div><div class="r"><span>Via de ensino</span><span>'+VIA[r.via].name+'</span></div><div class="r"><span>Freguesia</span><span>'+(r.freguesia?escapeHtml(FREG_NAME[r.freguesia]||r.freguesia):"—")+'</span></div><div class="r"><span>Situação</span><span>'+SIT[r.situacao].label+'</span></div></div><div class="ans-list">'+ans+'</div><div class="recact"><button class="btn btn-primary" onclick="viewRecord(\''+r.id+'\')">Ver resultado</button><button class="btn btn-ghost" onclick="exportJSON(\''+r.id+'\')">'+DL+'JSON</button><button class="btn btn-ghost" onclick="exportCSV(\''+r.id+'\')">'+DL+'CSV</button><button class="btn btn-ghost danger" onclick="deleteRecord(\''+r.id+'\')">'+TRASH+'Apagar</button></div></div></div></div>';
+    return '<div class="rec" id="rec-'+r.id+'"><button class="rec-head" onclick="toggleRec(\''+r.id+'\')"><div class="av" style="background:color-mix(in srgb,'+p.color+' 16%,var(--bg2))"><img src="'+MASCOTS[r.dominante[0]]+'" alt="'+p.name+'"></div><div class="info"><div class="n">'+escapeHtml(r.nome)+' <span style="color:var(--ink2);font-weight:500">· '+r.id+'</span></div><div class="s">'+escapeHtml(domNames)+' · '+VIA[r.via].name+(r.concelho&&r.concelho!=="Oeiras"?' · '+escapeHtml(r.concelho):"")+' · '+ds+'</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rec-body"><div class="rec-body-inner"><div class="kv"><div class="r"><span>Perfil identificado</span><span>'+escapeHtml(domNames)+'</span></div><div class="r"><span>Pontos</span><span>'+scLine+'</span></div><div class="r"><span>Via de ensino</span><span>'+VIA[r.via].name+'</span></div><div class="r"><span>Concelho</span><span>'+escapeHtml(r.concelho||"Oeiras")+'</span></div><div class="r"><span>Situação</span><span>'+SIT[r.situacao].label+'</span></div></div><div class="ans-list">'+ans+'</div><div class="recact"><button class="btn btn-primary" onclick="viewRecord(\''+r.id+'\')">Ver resultado</button><button class="btn btn-ghost" onclick="exportJSON(\''+r.id+'\')">'+DL+'JSON</button><button class="btn btn-ghost" onclick="exportCSV(\''+r.id+'\')">'+DL+'CSV</button><button class="btn btn-ghost danger" onclick="deleteRecord(\''+r.id+'\')">'+TRASH+'Apagar</button></div></div></div></div>';
   }).join("");
   el.innerHTML=stats+toolbar+rows;
 }
@@ -808,11 +946,11 @@ function pickRecords(id){const all=loadRecords();return id?all.filter(r=>r.id===
 function exportJSON(id){const l=pickRecords(id);doDownload(id?"registo-"+id+".json":"registos-questionario.json",JSON.stringify(id?l[0]:l,null,2),"application/json");}
 function exportCSV(id){
   const all=pickRecords(id);
-  const head=["id","nome","freguesia","data"].concat(ORD4,["G_perfil","dominante","via","situacao"],PART2.map(x=>"p2_"+x.k),["q1","q2","q3","q4","q5","q6","q7"]);
+  const head=["id","nome","concelho","data"].concat(ORD4,["G_perfil","dominante","via","situacao"],PART2.map(x=>"p2_"+x.k),["q1","q2","q3","q4","q5","q6","q7"]);
   const esc=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
   const lines=[head.join(",")];
   all.forEach(r=>{
-    const row=[r.id,r.nome,FREG_NAME[r.freguesia]||r.freguesia||"",r.createdAt].concat(ORD4.map(k=>r.scores[k]),[(r.gsub||GK).join("+"),r.dominante.join("+"),VIA[r.via].name,SIT[r.situacao].label],ORDER.map(k=>r.part2?r.part2[k]:""));
+    const row=[r.id,r.nome,r.concelho||"Oeiras",r.createdAt].concat(ORD4.map(k=>r.scores[k]),[(r.gsub||GK).join("+"),r.dominante.join("+"),VIA[r.via].name,SIT[r.situacao].label],ORDER.map(k=>r.part2?r.part2[k]:""));
     for(let i=0;i<7;i++){const a=r.answers[i];row.push(a==null?"":String.fromCharCode(97+a));}
     lines.push(row.map(esc).join(","));
   });

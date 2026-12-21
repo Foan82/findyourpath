@@ -167,10 +167,13 @@
   .srow a:hover{text-decoration:underline;text-underline-offset:3px}
   .snote{font-size:13px;line-height:1.5;color:var(--ink2);margin:10px 0 0}
   .more{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
-  .more.solo{margin-top:0;padding-top:0;border-top:0}
+  .more.solo{margin-top:16px;padding-top:0;border-top:0}
+  .more.solo span{margin-top:0}
+  .exh{display:block;font-size:15.5px;letter-spacing:-.01em;margin-bottom:13px}
+  .sres{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
   .more b{display:block;font-size:15.5px;letter-spacing:-.01em}
   .more span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink2);margin:3px 0 13px}
-  a.aigo{display:flex;align-items:center;justify-content:center;text-decoration:none}
+  a.aigo{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:15px 22px;font-size:16px;line-height:normal}
   .btn.appear{animation:btnIn .32s cubic-bezier(.22,.61,.36,1) both}
   @keyframes btnIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.btn.appear{animation:none}}
@@ -596,13 +599,13 @@ function schoolsSection(pk,viaKey,sit){
       if(viaKey==="mista") note='Para manter a porta aberta ao Superior, um <b>CTeSP</b> permite seguir depois para licenciatura.';
     }
   }
-  const more='<div class="more'+(oe?'':' solo')+'"><b>'+(oe?'Ver mais em '+cn:'Explorar '+cn+' em detalhe')+'</b><span>Escolas, cursos, moradas e datas, já filtrados pelo teu perfil.</span>'
-    +'<a class="btn btn-ghost btn-wide aigo" href="'+askUrl(rec,conc)+'" target="_blank" rel="noopener">'+(oe?'Ver mais em detalhe':'Ver escolas e cursos')+' →</a></div>';
-  const resp='<div class="mini resp">'+(oe?'<div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+ico+' '+head+'</div><div class="srows">'+rows+'</div>'+(note?'<p class="snote">'+note+'</p>':''):'')+more+'</div>';
+  const more='<div class="more'+(oe?'':' solo')+'">'+(oe?'<b>Ver mais em '+cn+'</b>':'')+'<span>Escolas, cursos, moradas e datas, já filtrados pelo teu perfil.</span>'
+    +'<a class="btn btn-ghost btn-wide aigo" href="'+askUrl(rec,conc)+'" target="_blank" rel="noopener">'+(oe?'Ver mais em detalhe':'Ver escolas e cursos')+' ↗</a></div>';
+  const resp=(oe?'<div class="sres"><div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+ico+' '+head+'</div><div class="srows">'+rows+'</div>'+(note?'<p class="snote">'+note+'</p>':'')+'</div>':'')+more;
   const dsel=Object.keys(CONC).map(d=>'<option'+(d===dist?' selected':'')+'>'+d+'</option>').join("");
   const csel=CONC[dist].map(c=>'<option'+(c===conc?' selected':'')+'>'+c+'</option>').join("");
-  const sel='<div class="mini"><div class="csel"><label><span>Distrito</span><select class="selecto" onchange="updateDistrito(this.value)">'+dsel+'</select></label><label><span>Concelho</span><select class="selecto" onchange="updateConcelho(this.value)">'+csel+'</select></label></div></div>';
-  return '<div class="section-label">'+(sit==="terminou"?'Onde estudar a seguir':'Onde estudar')+'</div>'+sel+resp;
+  const sel='<b class="exh">Explorar possibilidades em:</b><div class="csel"><label><span>Distrito</span><select class="selecto" onchange="updateDistrito(this.value)">'+dsel+'</select></label><label><span>Concelho</span><select class="selecto" onchange="updateConcelho(this.value)">'+csel+'</select></label></div>';
+  return '<div class="section-label">'+(sit==="terminou"?'Onde estudar a seguir':'Onde estudar')+'</div>'+'<div class="mini">'+sel+resp+'</div>';
 }
 function updateDistrito(d){
   const l=CONC[d]||[];

@@ -332,6 +332,9 @@
   .nv .stile .k{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
   .nv .stile .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.1}
   .nv .stile .s{font-size:12.5px;color:var(--ink2);line-height:1.4}
+  .sbar{margin-top:12px}.sb-l{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:var(--ink2);line-height:1;margin-bottom:5px}
+  .sb-s{display:flex;gap:4px}.sb-s i{flex:1;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink2) 16%,transparent)}.sb-s i.on{background:var(--pc)}
+  .nv .stile .v .vu{font-size:13px;font-weight:600;color:var(--ink2);letter-spacing:0;margin-left:2px}
   .nv .forcas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .nv .forca{display:flex;align-items:center;gap:9px;padding:12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14px;font-weight:600}
   .nv .forca i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--pc);color:#fff;font-style:normal;font-size:13px}
@@ -1004,6 +1007,11 @@ function animateResMascot(keys){try{
 const TOOL='<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="36" height="24" rx="4"/><path d="M17 16v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><path d="M6 26h36"/><path d="M21 26v4h6v-4"/></svg>';
 function pct(rec){const t=ORD4.reduce((a,k)=>a+rec.scores[k],0)||1;const o={};ORD4.forEach(k=>o[k]=Math.round(rec.scores[k]/t*100));return o;}
 function sorted(rec){return ORD4.slice().sort((a,b)=>rec.scores[b]-rec.scores[a]);}
+function salRange(s){const m=(s||"").match(/([\d.]+)\s*[–-]\s*([\d.]+)\s*€/);return m?[+m[1].replace(/\./g,""),+m[2].replace(/\./g,"")]:null;}
+function salBar(s){const r=salRange(s);if(!r)return"";const all=Object.values(AREAS).concat(typeof MIX!=="undefined"&&MIX.area?[MIX.area]:[]).map(a=>salRange(a.salario)).filter(Boolean);
+  const lo=Math.min(...all.map(x=>x[0])),hi=Math.max(...all.map(x=>x[1])),N=4,st=(hi-lo)/N,on=[...Array(N).keys()].map(k=>{const a=lo+st*k,b=a+st;return Math.min(b,r[1])-Math.max(a,r[0])>st*.25;});
+  const n=v=>String(v).replace(/\B(?=(\d{3})+$)/g,".");
+  return '<div class="sbar" role="img" aria-label="Salário entre '+n(r[0])+' e '+n(r[1])+' euros por mês, numa escala de mais baixo a mais alto entre todas as áreas"><div class="sb-l"><span>Mais baixo</span><span>Mais alto</span></div><div class="sb-s">'+on.map(o=>'<i'+(o?' class="on"':'')+'></i>').join("")+'</div></div>';}
 function salNum(s){const m=s.match(/([\d.]+)\s*[–-]\s*([\d.]+)\s*€/);return m?m[1]+'–'+m[2]+' €':s;}
 function procV(s){return s.split(/[.;]/)[0];}
 function procS(s){const i=s.search(/[.;]/);return i>0?s.slice(i+1).trim():"";}
@@ -1058,7 +1066,7 @@ function lower(rec,primary){
     +'</div>'
     +'<div class="vtitle">Mercado em Portugal</div><div class="stats">'
       +'<div class="stile"><div class="k">Procura</div><div class="v">'+escapeHtml(procV(area.procura))+'</div><div class="s">'+escapeHtml(procS(area.procura))+'</div></div>'
-      +'<div class="stile"><div class="k">Salário à entrada</div><div class="v">'+escapeHtml(salNum(area.salario))+'</div><div class="s">por mês, valores de referência</div></div>'
+      +'<div class="stile"><div class="k">Salário à entrada</div><div class="v">'+escapeHtml(salNum(area.salario).replace(/\s*€$/,""))+(/€$/.test(salNum(area.salario))?' <span class="vu">€/mês</span>':'')+'</div>'+salBar(area.salario)+'</div>'
     +'</div>'
     +'<div class="vtitle">As tuas forças</div><div class="forcas">'+primary.forcas.map(f=>'<div class="forca"><i>✓</i>'+escapeHtml(f)+'</div>').join("")+'</div>'
     +cursoSection(pk,viaKey,isMix(rec),rec.situacao,list)
@@ -1072,7 +1080,7 @@ function renderResult(rec){
   const primary=mix?Object.assign({},PROFILES[rec.dominante[0]],{color:"var(--mixc)",forcas:MIX.forcas}):PROFILES[rec.dominante[0]];
   document.getElementById("screen-res").innerHTML='<div class="card'+(mix?' mixroot':'')+'">'+headerSplit(rec,primary)+vizA(rec)+lower(rec,primary)
   +'<div class="btnrow resrow"><button class="btn btn-ghost" onclick="showTab(\'registos\')">Ver registos</button><button class="btn btn-primary" onclick="resetToStart()">Novo questionário</button></div>'
-  +'<div style="text-align:center;margin-top:12px;font-size:12.5px;color:var(--ink2)">✓ Guardado nos teus registos</div></div>';
+  +'<div style="text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink2)">✓ Guardado nos teus registos</div></div>';
   document.getElementById("screen-q").classList.add("hidden");
   document.getElementById("screen-res").classList.remove("hidden");
   animateResMascot(isMix(rec)?GK:[rec.dominante[0]]);

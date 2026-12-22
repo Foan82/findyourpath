@@ -98,7 +98,7 @@
   .btn-ghost{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
   .btn-wide{width:100%;padding:17px 22px;font-size:16.5px}
   .btn svg{width:15px;height:15px;flex:none}
-  .chg{margin-top:12px;font-size:13px}.chg summary{cursor:pointer;color:var(--ink2);font-weight:600;list-style:none}.chg summary::-webkit-details-marker{display:none}.chg summary::after{content:' ›'}.chg[open] summary{margin-bottom:6px}
+  .chg{margin-top:12px;font-size:13px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.chg .srows{padding:0 14px 10px}.chg summary svg{margin-left:auto}.tipin{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.45;color:var(--ink);background:color-mix(in srgb,var(--pc,#5b9df0) 10%,var(--card));border:1px solid color-mix(in srgb,var(--pc,#5b9df0) 22%,transparent)}.chg summary{cursor:pointer;color:var(--ink2);font-weight:600;list-style:none}.chg summary::-webkit-details-marker{display:none}.chg summary{display:flex;align-items:center;gap:8px;padding:12px 14px;color:var(--ink)}.chg summary svg{width:14px;height:14px;transition:transform .25s}.chg[open] summary svg{transform:rotate(180deg)}.chg[open] summary{border-bottom:1px solid var(--line)}
   .btnrow{display:flex;gap:12px;margin-top:22px} .btnrow .btn{flex:1}
   @media (max-width:560px){.resrow{flex-direction:column;gap:10px}.resrow .btn{width:100%;flex:none}}
 
@@ -616,13 +616,13 @@ function schoolsSection(pk,viaKey,sit){
     if(sit==="secundario"){
       const t=viaKey==="superior"?trackSchools(mixS?["CSE","AV"]:CH_CODE[pk],""):null;
       const srs=viaKey==="superior"?t.here.concat(t.others).map(s=>srow(s.n,s.loc,s.n+", "+s.loc+", concelho de Oeiras")).join(""):(mixS?MIX.profOeiras:(PROF_OEIRAS[pk]||[])).map(s=>{const i=s.indexOf(":");return i>0?srow(s.slice(0,i),s.slice(i+1).trim(),s.slice(0,i)+", Oeiras"):srow(s,"",s+", Oeiras");}).join("");
-      sec='<details class="chg"><summary>Queres mudar de escola?</summary><div class="srows">'+srs+'</div></details>';
+      sec='<div class="tipin">Como ainda estás no Secundário, <b>confirma já as provas de ingresso</b> que estes cursos pedem.</div><details class="chg"><summary>Queres mudar de escola?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="srows">'+srs+'</div></details>';
     }
     if(sit==="terminou"||sit==="secundario"){
       head="Em Oeiras";
       const o=HE.filter(h=>h.z==="o"&&ks.some(k=>h.p.indexOf(k)>=0));
       rows=o.map(h=>srow(h.n,h.loc+" · "+h.a,h.n+", "+h.loc+", Oeiras")).join("");
-      note=(viaKey==="superior"?'Se procuras uma via mais curta ou uma reconversão, vê também os <b>CTeSP</b> e a formação de adultos do <b>IEFP</b>.':'Um <b>CTeSP</b> (2 anos, em politécnicos) permite seguir para licenciatura. Para reconversão, vê também a formação de adultos do <b>IEFP</b>.')+' Confirma cursos e vagas no '+DGES+'.'+(sit==="secundario"?' Ainda estás no Secundário: confirma já as <b>provas de ingresso</b> que estes cursos pedem.':'');
+      note=sit==="secundario"?(viaKey==="superior"?'Se preferires uma via mais curta, vê também os <b>CTeSP</b>.':'Um <b>CTeSP</b> (2 anos, em politécnicos) permite seguir depois para licenciatura.')+' Confirma cursos e vagas no '+DGES+'.':(viaKey==="superior"?'Se procuras uma via mais curta ou uma reconversão, vê também os <b>CTeSP</b> e a formação de adultos do <b>IEFP</b>.':'Um <b>CTeSP</b> (2 anos, em politécnicos) permite seguir para licenciatura. Para reconversão, vê também a formação de adultos do <b>IEFP</b>.')+' Confirma cursos e vagas no '+DGES+'.';
     } else if(viaKey==="superior"){
       head="Em Oeiras";
       const t=trackSchools(mixS?["CSE","AV"]:CH_CODE[pk],"");
@@ -645,12 +645,14 @@ function updateDistrito(d){
   const l=CONC[d]||[];
   updateConcelho(l.indexOf(d)>=0?d:(d==="Açores"?"Ponta Delgada":(d==="Madeira"?"Funchal":l[0])));
 }
+function footSrc(rec){return (rec.situacao==="terminou"||rec.situacao==="secundario"?'confirma no '+DGES+' e em cada instituição.':((rec.concelho||"Oeiras")==="Oeiras"?'confirma na <a href="https://educacao.oeiras.pt/escolas/Paginas/default.aspx" target="_blank" rel="noopener">pesquisa de escolas do Portal da Educação de Oeiras</a>':'confirma no <a href="https://infoescolas.pt" target="_blank" rel="noopener">InfoEscolas</a>, no site da Câmara Municipal de '+escapeHtml(concName(rec.concelho)))+', no <a href="https://portaldasmatriculas.edu.gov.pt" target="_blank" rel="noopener">Portal das Matrículas</a> e na própria escola.');}
 function updateConcelho(v){
   const rec=window.__rec; if(!rec)return;
   rec.concelho=v;
   try{const all=loadRecords();const i=all.findIndex(r=>r.id===rec.id);if(i>=0){all[i].concelho=v;localStorage.setItem(K_REC,JSON.stringify(all));}}catch(e){}
   const w=document.getElementById("schoolsWrap");
   if(w)w.innerHTML=schoolsSection(rec.dominante[0],rec.via,rec.situacao);
+  const f=document.getElementById("footSrc");if(f)f.innerHTML=footSrc(rec);
 }
 
 let state={name:"",freguesia:"",slide:0,answers:{},part2:{R:null,I:null,A:null,S:null,E:null,C:null}};
@@ -1062,7 +1064,7 @@ function lower(rec,primary){
     +cursoSection(pk,viaKey,isMix(rec),rec.situacao,list)
     +'</div>'
     +'<div id="schoolsWrap">'+schoolsSection(pk,viaKey,rec.situacao)+'</div>'
-+'<p class="footnote"><b>Como ler isto:</b> o perfil RIASEC descreve os teus interesses, não o teu valor nem o teu limite. Esta é uma orientação de apoio; para uma leitura aprofundada, fala com o teu psicólogo escolar ou orientador. A oferta de cursos muda todos os anos: '+(rec.situacao==="terminou"?'confirma no '+DGES+' e em cada instituição.':'confirma na <a href="https://educacao.oeiras.pt/escolas/Paginas/default.aspx" target="_blank" rel="noopener">pesquisa de escolas do Portal da Educação de Oeiras</a>, no <a href="https://portaldasmatriculas.edu.gov.pt" target="_blank" rel="noopener">Portal das Matrículas</a> e na própria escola.')+'</p>';
++'<p class="footnote"><b>Como ler isto:</b> o perfil RIASEC descreve os teus interesses, não o teu valor nem o teu limite. Esta é uma orientação de apoio; para uma leitura aprofundada, fala com o teu psicólogo escolar ou orientador. A oferta de cursos muda todos os anos: '+'<span id="footSrc">'+footSrc(rec)+'</span>'+'</p>';
 }
 function renderResult(rec){
   window.__rec=rec;

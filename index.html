@@ -98,7 +98,9 @@
   .btn-ghost{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
   .btn-wide{width:100%;padding:17px 22px;font-size:16.5px}
   .btn svg{width:15px;height:15px;flex:none}
+  .chg{margin-top:12px;font-size:13px}.chg summary{cursor:pointer;color:var(--ink2);font-weight:600;list-style:none}.chg summary::-webkit-details-marker{display:none}.chg summary::after{content:' ›'}.chg[open] summary{margin-bottom:6px}
   .btnrow{display:flex;gap:12px;margin-top:22px} .btnrow .btn{flex:1}
+  @media (max-width:560px){.resrow{flex-direction:column;gap:10px}.resrow .btn{width:100%;flex:none}}
 
   .prog{margin-bottom:20px}
   .prog-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:9px}
@@ -250,9 +252,22 @@
   .stat.stop .nm{font-size:min(19px,14.5cqi);font-weight:800;color:var(--pc);letter-spacing:-.02em;margin-top:8px;white-space:nowrap}
   .stat.stop .s{font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.3}
   .stat.stop .nm{line-height:1.2}
-  .stat.stop img{position:absolute;right:-6px;bottom:-8px;width:90px;height:90px;object-fit:contain}
-  @media (min-width:720px){.stats{grid-template-columns:.7fr 1.3fr}.stat{padding:22px;min-height:150px}.stat.stop{padding-right:200px}.stat.stop .nm{font-size:min(28px,15.5cqi)}.stat .big{font-size:64px;margin-top:14px}.stat.stop img{width:184px;height:184px;right:4px;bottom:-22px}}
+  .stat.stop img{position:absolute;right:-6px;top:50%;transform:translateY(-53%);width:90px;height:90px;object-fit:contain}
+  .stat.stop canvas.sm{position:absolute;pointer-events:none;top:50%;transform:translateY(-53%)}
+  @media (min-width:720px){.stats{grid-template-columns:.7fr 1.3fr}.stat{padding:22px;min-height:150px}.stat.stop{padding-right:200px}.stat.stop .nm{font-size:min(28px,15.5cqi)}.stat .big{font-size:64px;margin-top:14px}.stat.stop img{width:172px;height:172px;right:-2px}.stat.stop canvas.sm{width:172px;height:172px;right:-2px}}
   .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+  .lhead{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}
+  .lhead .lt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+  .lmw{position:relative}
+  .lmb{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+  .lmb svg{width:18px;height:18px}
+  .lmenu{display:none;position:absolute;right:0;top:42px;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.14);padding:6px;z-index:20}
+  .lmw.open .lmenu{display:block}
+  .lmenu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;background:none;border-radius:9px;font:500 13.5px/1.2 inherit;color:var(--ink);cursor:pointer;text-align:left}
+  .lmenu button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .lmenu button svg{width:16px;height:16px;color:var(--ink2);flex:none}
+  .lmenu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+  .lmenu .dz{color:var(--ink2)}
   .toolbar .btn{padding:10px 15px;font-size:13.5px}
   .rec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
   .rec-head{display:flex;align-items:center;gap:13px;padding:15px 16px;width:100%;text-align:left}
@@ -361,6 +376,7 @@
   .nv .curso.alt .ci{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--pc) 14%,var(--bg2));color:var(--pc);box-shadow:none}
   .nv .curso.alt .ci svg{width:30px;height:30px}
   .nv .curso.alt .cn{font-size:17px}
+  @media (max-width:560px){.nv .curso,.nv .curso.alt{grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:14px}.nv .curso .ci,.nv .curso.alt .ci{width:40px;height:40px;border-radius:12px}.nv .curso .ci svg,.nv .curso.alt .ci svg{width:22px;height:22px}.nv .curso .cn{font-size:19px}}
   .footnote{font-size:12.5px;line-height:1.55;color:var(--ink2);margin:28px 2px 4px}
   .footnote a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
   @media (max-width:520px){.hsplit h2{font-size:40px}}
@@ -376,6 +392,7 @@
   .recact .rv{margin-left:auto;background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 30%,transparent)}
   .recact .rv:hover{filter:brightness(1.05)}
   .recact .del{color:var(--ink2)}
+  @media (max-width:560px){.recact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.recact .btn{justify-content:center;padding:10px 8px}.recact .rv{grid-column:1/-1;margin-left:0;padding:13px}}
   .toolbar .tbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);align-self:center;margin-right:2px}
   .backreg{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
   .backreg:hover{color:var(--ink)}
@@ -572,7 +589,7 @@ function concName(c){return c.replace(/\s*\(.*\)$/,"");}
 function askText(rec,conc){
   const pk=rec.dominante[0], mix=isMix(rec), via=rec.via, sit=rec.situacao, area=mix?MIX.area:AREAS[pk];
   const d=distOf(conc), zona='concelho de '+concName(conc)+(d?((d==="Açores"||d==="Madeira")?', Região Autónoma d'+(d==="Açores"?'os Açores':'a Madeira'):', distrito de '+d):'')+', Portugal';
-  const sup=via==="superior", fim=sit==="terminou";
+  const sup=via==="superior", fim=sit==="terminou"||sit==="secundario";
   const areas=(sup?area.superior:area.profissional).slice(0,4).join(", ");
   const situacao=sit==="9ano"?"estou no 9.º ano, a escolher o Secundário":(fim?"já terminei o Secundário":"estou no Secundário");
   let alvo,colunas,passos,fontes;
@@ -594,12 +611,18 @@ function schoolsSection(pk,viaKey,sit){
   const mixS=!!(window.__rec&&isMix(window.__rec)), pcol=mixS?"var(--mixc)":PROFILES[pk].color, ks=mixS?GK:[pk];
   const ico=svgIcon('<path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M10 21v-4h4v4"/>',15);
   let head="", rows="", note="";
+  let sec="";
   if(oe){
-    if(sit==="terminou"){
+    if(sit==="secundario"){
+      const t=viaKey==="superior"?trackSchools(mixS?["CSE","AV"]:CH_CODE[pk],""):null;
+      const srs=viaKey==="superior"?t.here.concat(t.others).map(s=>srow(s.n,s.loc,s.n+", "+s.loc+", concelho de Oeiras")).join(""):(mixS?MIX.profOeiras:(PROF_OEIRAS[pk]||[])).map(s=>{const i=s.indexOf(":");return i>0?srow(s.slice(0,i),s.slice(i+1).trim(),s.slice(0,i)+", Oeiras"):srow(s,"",s+", Oeiras");}).join("");
+      sec='<details class="chg"><summary>Queres mudar de escola?</summary><div class="srows">'+srs+'</div></details>';
+    }
+    if(sit==="terminou"||sit==="secundario"){
       head="Em Oeiras";
       const o=HE.filter(h=>h.z==="o"&&ks.some(k=>h.p.indexOf(k)>=0));
       rows=o.map(h=>srow(h.n,h.loc+" · "+h.a,h.n+", "+h.loc+", Oeiras")).join("");
-      note=(viaKey==="superior"?'Se procuras uma via mais curta ou uma reconversão, vê também os <b>CTeSP</b> e a formação de adultos do <b>IEFP</b>.':'Um <b>CTeSP</b> (2 anos, em politécnicos) permite seguir para licenciatura. Para reconversão, vê também a formação de adultos do <b>IEFP</b>.')+' Confirma cursos e vagas no '+DGES+'.';
+      note=(viaKey==="superior"?'Se procuras uma via mais curta ou uma reconversão, vê também os <b>CTeSP</b> e a formação de adultos do <b>IEFP</b>.':'Um <b>CTeSP</b> (2 anos, em politécnicos) permite seguir para licenciatura. Para reconversão, vê também a formação de adultos do <b>IEFP</b>.')+' Confirma cursos e vagas no '+DGES+'.'+(sit==="secundario"?' Ainda estás no Secundário: confirma já as <b>provas de ingresso</b> que estes cursos pedem.':'');
     } else if(viaKey==="superior"){
       head="Em Oeiras";
       const t=trackSchools(mixS?["CSE","AV"]:CH_CODE[pk],"");
@@ -612,11 +635,11 @@ function schoolsSection(pk,viaKey,sit){
   }
   const more='<div class="more'+(oe?'':' solo')+'">'+(oe?'<b>Ver mais em '+cn+'</b>':'')+'<span>Escolas, cursos, moradas e datas, já filtrados pelo teu perfil.</span>'
     +'<a class="btn btn-ghost btn-wide aigo" href="'+askUrl(rec,conc)+'" target="_blank" rel="noopener">'+(oe?'Ver mais em detalhe':'Ver escolas e cursos')+' ↗</a></div>';
-  const resp=(oe?'<div class="sres"><div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+ico+' '+head+'</div><div class="srows">'+rows+'</div>'+(note?'<p class="snote">'+note+'</p>':'')+'</div>':'')+more;
+  const resp=(oe?'<div class="sres"><div class="mh"><span class="dot" style="background:'+pcol+'"></span>'+ico+' '+head+'</div><div class="srows">'+rows+'</div>'+(note?'<p class="snote">'+note+'</p>':'')+sec+'</div>':'')+more;
   const dsel=Object.keys(CONC).map(d=>'<option'+(d===dist?' selected':'')+'>'+d+'</option>').join("");
   const csel=CONC[dist].map(c=>'<option'+(c===conc?' selected':'')+'>'+c+'</option>').join("");
   const sel='<b class="exh">Explorar possibilidades em:</b><div class="csel"><label><span>Distrito</span><select class="selecto" onchange="updateDistrito(this.value)">'+dsel+'</select></label><label><span>Concelho</span><select class="selecto" onchange="updateConcelho(this.value)">'+csel+'</select></label></div>';
-  return '<div class="section-label">'+(sit==="terminou"?'Onde estudar a seguir':'Onde estudar')+'</div>'+'<div class="mini">'+sel+resp+'</div>';
+  return '<div class="section-label">'+(sit==="terminou"||sit==="secundario"?'Onde estudar a seguir':'Onde estudar')+'</div>'+'<div class="mini">'+sel+resp+'</div>';
 }
 function updateDistrito(d){
   const l=CONC[d]||[];
@@ -940,7 +963,7 @@ function start(cv,SRC,opt){opt=opt||{};const keys=opt.keys||(opt.only?[opt.only]
    const up=p.bob?fy/p.bob:(p.jump?fy/p.jump:0);gl.uniform4f(U.sh,p.sh[0],p.sh[1],p.sh[2]*(1-br*.05-up*.14),p.sh[3]*(1-up*.1));
    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
    [["br",br],["sw",sw],["lk",lk],["bl",bl],["ln",ln],["pc",pc],["pt",pt],["fy",fy]].forEach(([n,v])=>gl.uniform1f(U[n],v));
-   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);api.cur=k;}
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);api.cur=k;if(!api.drawn){api.drawn=1;try{opt.onready&&opt.onready()}catch(e){}}}
   if(!still||api.pose)requestAnimationFrame(draw);}
  if(still){addEventListener("resize",()=>requestAnimationFrame(draw));document.addEventListener("click",()=>setTimeout(()=>requestAnimationFrame(draw),60));}
  api.stop=()=>{alive=false;try{const x=gl.getExtension("WEBGL_lose_context");x&&x.loseContext();}catch(e){}};api.gl=gl;api.redraw=()=>requestAnimationFrame(draw);api.show=k=>{cur=Math.max(0,keys.indexOf(k));t0=performance.now();};
@@ -958,6 +981,15 @@ return {start,P};})();
   if(window.IntersectionObserver)new IntersectionObserver(()=>fit()).observe(sp);
   window.__homeHero=FYPHero.start(cv,MASCOTS,{keys:["A","R","I","S","E","C"],hold:7000});
 })();
+function animateStatMascot(k){try{
+  if(window.__statHero){window.__statHero.stop();window.__statHero=null;}
+  const box=document.querySelector("#area-registos .stat.stop");if(!box||!matchMedia("(min-width:720px)").matches)return;
+  const cv=document.createElement("canvas");cv.className="sm";cv.setAttribute("aria-hidden","true");cv.style.opacity="0";
+  const im=box.querySelector("img");box.appendChild(cv);
+  const done=()=>{cv.style.opacity="1";if(im)im.remove();};
+  window.__statHero=FYPHero.start(cv,MASCOTS,{keys:[k],hold:1e9,onready:done});
+  if(!window.__statHero)done();
+}catch(e){console.error(e);}}
 function animateResMascot(keys){try{
   if(window.__resHero){window.__resHero.stop();window.__resHero=null;}
   const box=document.querySelector("#screen-res .res-mascot");if(!box)return;
@@ -999,10 +1031,10 @@ function vizA(rec){
   return sp+'<div class="vtitle">Os teus interesses</div><div class="vA">'+s.map(col).join("")+'</div>';
 }
 function cursoSection(pk,viaKey,mix,sit,list){
-  if(sit==="terminou"){
+  if(sit==="terminou"||sit==="secundario"){
     if(viaKey==="superior") return '<div class="vtitle">Próximo passo</div><div class="curso"><div class="ci">'+BOOK+'</div><div><div class="ck">Depois do Secundário</div><div class="cn">Licenciatura em '+escapeHtml((mix?[list[0],list[2]]:list.slice(0,2)).join(" ou "))+'</div><div class="cs">Vê as provas de ingresso e as vagas de cada curso antes de te candidatares. É uma sugestão, não uma obrigação.</div></div></div>';
     return '<div class="vtitle">Próximo passo</div><div class="curso"><div class="ci">'+TOOL+'</div><div><div class="ck">Via mais curta e prática</div><div class="cn">CTeSP em '+escapeHtml(list[0])+'</div><div class="cs">Curso Técnico Superior Profissional: 2 anos, com estágio, e permite seguir para licenciatura.</div></div></div>'
-      +'<div class="curso alt"><div class="ci">'+BOOK+'</div><div><div class="ck">Reconversão</div><div class="cn">Formação de adultos (IEFP)</div><div class="cs">Cursos para quem já saiu da escola e quer mudar de área ou ganhar uma qualificação.</div></div></div>';
+      +(sit!=="terminou"?'':'<div class="curso alt"><div class="ci">'+BOOK+'</div><div><div class="ck">Reconversão</div><div class="cn">Formação de adultos (IEFP)</div><div class="cs">Cursos para quem já saiu da escola e quer mudar de área ou ganhar uma qualificação.</div></div></div>');
   }
   const ch=escapeHtml(TRACK_NAME[mix?"CSE":CH_CODE[pk]]);
   const altAV=mix?'<div class="curso alt"><div class="ci">'+BOOK+'</div><div><div class="ck">Alternativa mais criativa</div><div class="cn">'+escapeHtml(TRACK_NAME.AV)+'</div><div class="cs">Se o que mais te puxa é criar: desenho, design e imagem.</div></div></div>':'';
@@ -1020,7 +1052,7 @@ function lower(rec,primary){
     +'<div class="vtitle">O teu caminho</div><div class="steps">'
       +'<div class="step"><div class="n">1</div><div><h4>'+VIA[viaKey].name+'</h4><p>'+VIA[viaKey].desc+'</p></div></div>'
       +'<div class="step"><div class="n">2</div><div><h4>Áreas que combinam contigo</h4><div class="pills">'+list.map(a=>'<span class="pill">'+escapeHtml(a)+'</span>').join("")+'</div></div></div>'
-      +'<div class="step"><div class="n">3</div><div><h4>Onde estudar?</h4><p><a href="#schoolsWrap" class="golink" onclick="event.preventDefault();document.getElementById(\'schoolsWrap\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+(rec.situacao==="terminou"?"Vê onde estudar perto de ti →":"Escolhe as escolas da tua zona →")+'</a></p></div></div>'
+      +'<div class="step"><div class="n">3</div><div><h4>Onde estudar?</h4><p><a href="#schoolsWrap" class="golink" onclick="event.preventDefault();document.getElementById(\'schoolsWrap\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+(rec.situacao==="terminou"||rec.situacao==="secundario"?"Vê onde estudar a seguir →":"Escolhe as escolas da tua zona →")+'</a></p></div></div>'
     +'</div>'
     +'<div class="vtitle">Mercado em Portugal</div><div class="stats">'
       +'<div class="stile"><div class="k">Procura</div><div class="v">'+escapeHtml(procV(area.procura))+'</div><div class="s">'+escapeHtml(procS(area.procura))+'</div></div>'
@@ -1037,7 +1069,7 @@ function renderResult(rec){
   const mix=isMix(rec);
   const primary=mix?Object.assign({},PROFILES[rec.dominante[0]],{color:"var(--mixc)",forcas:MIX.forcas}):PROFILES[rec.dominante[0]];
   document.getElementById("screen-res").innerHTML='<div class="card'+(mix?' mixroot':'')+'">'+headerSplit(rec,primary)+vizA(rec)+lower(rec,primary)
-  +'<div class="btnrow"><button class="btn btn-ghost" onclick="showTab(\'registos\')">Ver registos</button><button class="btn btn-primary" onclick="resetToStart()">Novo questionário</button></div>'
+  +'<div class="btnrow resrow"><button class="btn btn-ghost" onclick="showTab(\'registos\')">Ver registos</button><button class="btn btn-primary" onclick="resetToStart()">Novo questionário</button></div>'
   +'<div style="text-align:center;margin-top:12px;font-size:12.5px;color:var(--ink2)">✓ Guardado nos teus registos</div></div>';
   document.getElementById("screen-q").classList.add("hidden");
   document.getElementById("screen-res").classList.remove("hidden");
@@ -1064,6 +1096,7 @@ function loadRecords(){try{return (JSON.parse(localStorage.getItem(K_REC))||[]).
 function nextId(){let c=0;try{c=parseInt(localStorage.getItem(K_CNT)||"0",10)||0}catch(e){}c++;try{localStorage.setItem(K_CNT,String(c))}catch(e){}return "FQ-"+String(c).padStart(4,"0");}
 function saveRecord(rec){const all=loadRecords();all.push(rec);try{localStorage.setItem(K_REC,JSON.stringify(all))}catch(e){toast("Não foi possível guardar neste navegador");}}
 function deleteRecord(id){try{localStorage.setItem(K_REC,JSON.stringify(loadRecords().filter(r=>r.id!==id)))}catch(e){}renderRegistos();toast("Registo apagado");}
+document.addEventListener("click",()=>document.querySelectorAll(".lmw.open").forEach(m=>m.classList.remove("open")));
 function clearAll(){if(!confirm("Apagar TODOS os registos deste navegador? Esta ação não pode ser anulada."))return;try{localStorage.removeItem(K_REC)}catch(e){}renderRegistos();toast("Todos os registos apagados");}
 
 /* ===================== REGISTOS ===================== */
@@ -1077,7 +1110,8 @@ function renderRegistos(){
   const stats='<div class="stats"><div class="stat"><span class="k">Registos</span><div class="big">'+n+'</div></div><div class="stat stop" style="--pc:'+PROFILES[top].color+'"><span class="k">Perfil mais comum</span><div class="nm">'+PROFILES[top].name+'</div><div class="s">'+dist[top]+' de '+n+' registos</div><img src="'+MASCOTS[top]+'" alt=""></div></div>';
   const DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>';
   const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>';
-  const toolbar='<div class="toolbar"><span class="tbl">Exportar todos</span><button class="btn btn-ghost" onclick="exportJSON()">'+DL+'JSON</button><button class="btn btn-ghost" onclick="exportCSV()">'+DL+'CSV</button><button class="btn btn-ghost danger" onclick="clearAll()">'+TRASH+'Apagar tudo</button></div>';
+  const MORE='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+  const toolbar=n<2?'':'<div class="lhead"><span class="lt">Todos os registos</span><div class="lmw"><button class="lmb" aria-label="Mais opções" aria-haspopup="true" onclick="event.stopPropagation();this.parentElement.classList.toggle(\'open\')">'+MORE+'</button><div class="lmenu" role="menu"><button role="menuitem" onclick="exportJSON()">'+DL+'Exportar JSON</button><button role="menuitem" onclick="exportCSV()">'+DL+'Exportar CSV</button><hr><button role="menuitem" class="dz" onclick="clearAll()">'+TRASH+'Apagar todos</button></div></div></div>';
   const rows=all.map(r=>{
     const p=PROFILES[r.dominante[0]];const d=new Date(r.createdAt);
     const ds=d.toLocaleDateString("pt-PT",{day:"2-digit",month:"short",year:"numeric"})+" · "+d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
@@ -1086,7 +1120,7 @@ function renderRegistos(){
     const ans=QUESTIONS.map((q,i)=>{const a=r.answers[i];return a==null?"":'<div class="a"><b>Q'+(i+1)+'</b><span>'+escapeHtml(q.o[a])+'</span></div>';}).join("");
     return '<div class="rec" id="rec-'+r.id+'"><button class="rec-head" onclick="toggleRec(\''+r.id+'\')"><div class="av" style="background:color-mix(in srgb,'+p.color+' 16%,var(--bg2))"><img src="'+MASCOTS[r.dominante[0]]+'" alt="'+p.name+'"></div><div class="info"><div class="n">'+escapeHtml(r.nome)+' <span style="color:var(--ink2);font-weight:500">· '+r.id+'</span></div><div class="s">'+escapeHtml(domNames)+' · '+VIA[r.via].name+(r.concelho&&r.concelho!=="Oeiras"?' · '+escapeHtml(r.concelho):"")+' · '+ds+'</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rec-body"><div class="rec-body-inner"><div class="rsec">Resumo</div><div class="kv"><div class="r"><span>Perfil identificado</span><span>'+escapeHtml(domNames)+'</span></div><div class="r"><span>Pontos</span><span>'+scLine+'</span></div><div class="r"><span>Via de ensino</span><span>'+VIA[r.via].name+'</span></div><div class="r"><span>Concelho</span><span>'+escapeHtml(r.concelho||"Oeiras")+'</span></div><div class="r"><span>Situação</span><span>'+SIT[r.situacao].label+'</span></div></div><div class="rsec">Respostas</div><div class="ans-list">'+ans+'</div><div class="recact"><button class="btn btn-ghost" onclick="exportJSON(\''+r.id+'\')">'+DL+'JSON</button><button class="btn btn-ghost" onclick="exportCSV(\''+r.id+'\')">'+DL+'CSV</button><button class="btn btn-ghost del" onclick="deleteRecord(\''+r.id+'\')">'+TRASH+'Apagar</button><button class="btn btn-primary rv" style="--pc:'+p.color+'" onclick="viewRecord(\''+r.id+'\')">Ver resultado</button></div></div></div></div>';
   }).join("");
-  el.innerHTML=stats+toolbar+rows;
+  el.innerHTML=stats+toolbar+rows;animateStatMascot(top);
 }
 function viewRecord(id){
   const r=loadRecords().find(x=>x.id===id); if(!r)return;

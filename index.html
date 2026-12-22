@@ -70,14 +70,13 @@
   .hero .kicker{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em;text-transform:uppercase;margin-bottom:12px}
   .hero h2{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
   .hero p{font-size:16px;color:var(--ink2);max-width:46ch;margin:0 auto 6px}
-  .bigtitle{font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:0;background:linear-gradient(120deg,#2f86f5 0%,#7d5cf5 45%,#ee4f9c 82%,#f9733f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bigtitle{font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:0;background:linear-gradient(120deg,#4b95f2 0%,#4b95f2 14%,#8a74f2 52%,#ea64aa 88%,#f37f6e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .sub{font-size:16px;font-weight:500;color:var(--ink2);max-width:50ch;margin:14px auto 0;line-height:1.55}
   .start-head{text-align:center;padding:14px 12px 0}
   .start-spacer{min-height:36px;height:calc(100dvh - 560px)}
   /* personagem animada na página inicial (imagem original deformada em WebGL) */
-  .start-spacer{display:flex;align-items:flex-end;justify-content:center}
-  .hero-ms{width:var(--ms);height:var(--ms);--ms:clamp(170px,calc(100dvh - 500px),340px);display:block;margin-bottom:calc(var(--ms)*-.1)}
-  @media (max-width:560px){.hero-ms{--ms:clamp(150px,calc(100dvh - 440px),330px)}}
+  .start-spacer{position:relative}
+  .hero-ms{position:absolute;left:50%;top:0;width:var(--ms,200px);height:var(--ms,200px);transform:translate(-50%,var(--my,0px));display:block;pointer-events:none}
   #nameIn{border-radius:999px;padding-left:20px;padding-right:20px}
   @keyframes shakeX{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
   .shake{animation:shakeX .5s cubic-bezier(.36,.07,.19,.97)}
@@ -396,7 +395,7 @@
     <div id="screen-start" class="screen start-screen">
       <div class="start-head">
         <h1 class="bigtitle">Find Your Path</h1>
-        <p class="sub">Umas perguntas rápidas sobre o que gostas e como trabalhas. No fim, mostramos-te o teu perfil e os caminhos de estudo e profissões que mais combinam contigo.</p>
+        <p class="sub">Umas perguntas rápidas sobre o que gostas e como trabalhas. No fim, mostramos-te o teu perfil, os caminhos e as profissões que mais combinam contigo.</p>
       </div>
       <div class="start-spacer" aria-hidden="true"></div>
       <div class="start-panel">
@@ -405,11 +404,6 @@
           <input id="nameIn" type="text" placeholder="Escreve o teu nome" autocomplete="name" maxlength="60">
         </div>
         <button class="btn btn-primary btn-wide" id="startBtn" onclick="startQuiz()">Começar <svg viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></button>
-        <div class="chips">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>2 minutos</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5z"/><path d="M6 10.5V16c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2v-5.5"/></svg>Perfis RIASEC</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Oeiras e arredores</span>
-        </div>
       </div>
       <details class="finep">
         <summary>Fontes e considerações <svg class="finep-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -811,7 +805,7 @@ const P={
  C:{e:[[233,234,7,7.5],[308.5,235.1,7,7.5]],base:484,cx:280,bra:.03,lna:.006,top:[1.5,200,137],r:[],g:[6,280,484,0,0,1],gd:1700,jump:26,bob:0,sh:[280,484,122,14,.30],cl:[446,null,485,1]}
 };
 const VS="attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}";
-const FS=`precision highp float;varying vec2 v;uniform sampler2D tx;
+const FS=`precision highp float;varying vec2 v;uniform sampler2D tx;vec4 TX(vec2 q){vec4 c=texture2D(tx,q);return vec4(c.a>.0005?c.rgb/c.a:vec3(0.),c.a);}
 uniform float br,sw,lk,bl,ln,pc,pt,fy,base,cx,bra,lna,gm,ga,ts;uniform vec4 pb0,pb1,pb2,hsp,hp,ps01;uniform vec2 ps2;uniform vec3 pdt;uniform vec3 pal,pcl;uniform vec2 hd,arr;uniform vec4 ar,tw;uniform float wv,tt,aa,twa,sq,hin;uniform vec3 top;uniform vec4 e1,e2,r1,r2,g,gs,sh;uniform vec2 ra;
 const float S=560.;
 float eyeMap(float d,float h,float h0,float R){float a=abs(d);if(a>=R)return d;float o=a<h?a*h0/h:h0+(a-h)*(R-h0)/(R-h);return sign(d)*o;}
@@ -820,7 +814,7 @@ float box(vec2 p,vec4 b){return smoothstep(b.x,b.x+30.,p.x)*(1.-smoothstep(b.y-3
 vec4 peb(vec2 q,vec4 b,float al,float clip,vec2 src,float dt){if(al<=0.)return vec4(0.);vec2 d=q-b.xy;if(dot(d,d)>b.z*b.z*1.6)return vec4(0.);
  float c=cos(b.w),s=sin(b.w);vec2 l=vec2(c*d.x+s*d.y,-s*d.x+c*d.y);float ang=atan(l.y,l.x);float rr=b.z*(1.+.13*sin(3.*ang+1.7)+.07*sin(5.*ang));float dd=length(l);
  float a=(1.-smoothstep(rr-1.2,rr,dd))*al*(1.-smoothstep(clip-3.,clip+1.,q.y));if(a<=0.)return vec4(0.);
- vec3 col=texture2D(tx,(src+l)/S).rgb;float sh=dot(normalize(l+vec2(.001)),vec2(.6,.8));col*=1.-dt*.40*smoothstep(.15,1.,dd/rr)*(.55+.45*sh);col=mix(col,min(col*1.28,vec3(1.)),dt*(1.-smoothstep(0.,.5,length(l/rr+vec2(.4,.45))))*.9);col=mix(col,col*.42,dt*smoothstep(rr-2.,rr-.2,dd));return vec4(col,a);}
+ vec3 col=TX((src+l)/S).rgb;float sh=dot(normalize(l+vec2(.001)),vec2(.6,.8));col*=1.-dt*.40*smoothstep(.15,1.,dd/rr)*(.55+.45*sh);col=mix(col,min(col*1.28,vec3(1.)),dt*(1.-smoothstep(0.,.5,length(l/rr+vec2(.4,.45))))*.9);col=mix(col,col*.42,dt*smoothstep(rr-2.,rr-.2,dd));return vec4(col,a);}
 vec2 rot(vec2 p,vec2 c,float a){vec2 d=p-c;return c+vec2(d.x*cos(a)-d.y*sin(a),d.x*sin(a)+d.y*cos(a));}
 void main(){vec2 q=v*S;vec2 p=q;
  p.y+=fy;
@@ -841,7 +835,7 @@ void main(){vec2 q=v*S;vec2 p=q;
  if(twa>0.){float w=smoothstep(tw.z,tw.w,p.y)*smoothstep(tw.x,tw.x+30.,p.x)*(1.-smoothstep(tw.y-30.,tw.y,p.x));p.x-=twa*w*sin(p.y*.085-tt*3.1);p.y-=twa*.35*w*cos(p.y*.085-tt*3.1);}
  if(wv>0.){float w=clamp(smoothstep(345.,110.,p.x)+.75*smoothstep(318.,362.,p.y)*(1.-smoothstep(445.,475.,p.x)),0.,1.);p.y-=wv*sin(p.x*.055+tt*2.6)*w;p.x-=wv*.5*cos(p.y*.07+tt*2.1)*w;}
  p=blink(p,e1);p=blink(p,e2);
- vec2 u=p/S;vec4 t=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0.):texture2D(tx,u);
+ vec2 u=p/S;vec4 t=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0.):TX(u);
  if(hsp.z>0.&&p.x<hsp.x+2.*hsp.z+10.&&p.y<hsp.y+hsp.w+3.)t=vec4(0.);
  vec2 ee=(q-sh.xy)/vec2(sh.z,sh.w);float r=length(ee);
  float A=sh.w>0.?.30*(1.-smoothstep(.18,1.,r)):0.;vec3 sc=vec3(.30,.20,.48);
@@ -849,8 +843,8 @@ void main(){vec2 q=v*S;vec2 p=q;
  vec4 P0=peb(q,pb0,pal.x,pcl.x,ps01.xy,pdt.x),P1=peb(q,pb1,pal.y,pcl.y,ps01.zw,pdt.y),P2=peb(q,pb2,pal.z,pcl.z,ps2,pdt.z);
  for(int i=0;i<3;i++){vec4 P=i==0?P0:(i==1?P1:P2);if(P.a>0.){float na=P.a+oa*(1.-P.a);oc=(P.rgb*P.a+oc*oa*(1.-P.a))/na;oa=na;}}
  if(hsp.z>0.){vec2 c=hp.xy+hsp.zw*.5;vec2 d=q-c;float cs=cos(hp.z),sn=sin(hp.z);d=vec2(cs*d.x+sn*d.y,-sn*d.x+cs*d.y)/hp.w;vec2 s2=hsp.xy+hsp.zw*.5+d;
-  if(s2.x>hsp.x&&s2.y>hsp.y&&s2.x<hsp.x+hsp.z&&s2.y<hsp.y+hsp.w){vec4 H=texture2D(tx,s2/S);H.a*=1.-hin*texture2D(tx,(s2+vec2(hsp.z+6.,0.))/S).a;if(H.a>0.){float na=H.a+oa*(1.-H.a);oc=(H.rgb*H.a+oc*oa*(1.-H.a))/na;oa=na;}}}
- gl_FragColor=vec4(oc,oa);}`;
+  if(s2.x>hsp.x&&s2.y>hsp.y&&s2.x<hsp.x+hsp.z&&s2.y<hsp.y+hsp.w){vec4 H=TX(s2/S);H.a*=1.-hin*TX((s2+vec2(hsp.z+6.,0.))/S).a;if(H.a>0.){float na=H.a+oa*(1.-H.a);oc=(H.rgb*H.a+oc*oa*(1.-H.a))/na;oa=na;}}}
+ gl_FragColor=vec4(oc*oa,oa);}`;
 function clean(img,c){const cv=document.createElement("canvas");cv.width=cv.height=560;const x=cv.getContext("2d");x.drawImage(img,0,0,560,560);const id=x.getImageData(0,0,560,560);
  if(!c)return id;const d=id.data,W=560,y0=c[0],pr=c[1],cut=c[2],warm=c[3];const na=new Float32Array(W*W),zf=new Uint8Array(W*W),pm=new Uint8Array(W*W);
  for(let y=0;y<W;y++)for(let X=0;X<W;X++){const i=y*W+X,o=i*4,r=d[o],g=d[o+1],b=d[o+2],al=d[o+3]/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=(mx-mn)/Math.max(mx,1);
@@ -868,14 +862,14 @@ function start(cv,SRC,opt){opt=opt||{};const keys=opt.keys||(opt.only?[opt.only]
    const t=document.createElement("canvas");t.width=t.height=560;t.getContext("2d").putImageData(id,0,0);x.drawImage(t,0,0);
    if(p.heart){const h=p.heart;x.drawImage(im,h[0],h[1],h[2],h[3],h[4],h[5],h[2],h[3]);}
    cv.replaceWith(c2);};im.src=p.src||SRC[k];};
- const gl=cv.getContext("webgl",{premultipliedAlpha:false,alpha:true,antialias:false,preserveDrawingBuffer:!!opt.debug});if(!gl){fb();return null;}
+ const gl=cv.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:!!opt.debug});if(!gl){fb();return null;}
  let pr;try{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
   pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);}catch(e){console.error(e);fb();return null;}
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const al=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
  const U={};"br sw lk bl ln pc pt fy base cx bra lna gm ga ts pb0 pb1 pb2 pal pcl ps01 ps2 pdt hsp hp hd arr ar tw aa twa sq hin wv tt top e1 e2 r1 r2 g gs sh ra".split(" ").forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const T={};let ready=0,cur=0,swapAt=0,fade=1;
- keys.forEach(k=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+ keys.forEach(k=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,clean(im,P[k].cl));
    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    T[k]=t;ready++;if(k===keys[0])requestAnimationFrame(draw);};im.src=(P[k].src)||SRC[k];});
@@ -949,6 +943,13 @@ return {start,P};})();
 
 (function(){const sp=document.querySelector(".start-spacer");if(!sp)return;
   const cv=document.createElement("canvas");cv.className="hero-ms";cv.setAttribute("aria-hidden","true");sp.appendChild(cv);
+  const sub=document.querySelector(".bigtitle").parentElement.querySelector("p"),inp=document.querySelector(".start-panel input")||document.querySelector("input");
+  const fit=()=>{const st=sp.getBoundingClientRect(),s=sub.getBoundingClientRect(),i=inp.getBoundingClientRect();if(!s.height||!i.height)return;
+    const sb=s.bottom,it=i.top,av=it-sb;if(av<=0)return;const mob=innerWidth<=560,mx=mob?330:440;
+    const H=Math.max(0,Math.min(mx*.69,av*(mob?.70:.78),av-24)),ms=H/.69,ft=sb+(av-H)*.6;cv.style.setProperty("--ms",ms+"px");cv.style.setProperty("--my",(ft-.187*ms-st.top)+"px");};
+  fit();addEventListener("resize",fit);if(window.visualViewport)visualViewport.addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,400);
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>fit());[sp,sub,inp,document.body].forEach(e=>ro.observe(e));}
+  if(window.IntersectionObserver)new IntersectionObserver(()=>fit()).observe(sp);
   window.__homeHero=FYPHero.start(cv,MASCOTS,{keys:["A","R","I","S","E","C"],hold:7000});
 })();
 function animateResMascot(keys){try{

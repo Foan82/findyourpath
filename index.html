@@ -246,12 +246,12 @@
   .stat{position:relative;overflow:hidden;text-align:left;line-height:1.2;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
   .stat .k{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
   .stat .big{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:.74;margin-top:11.5px}
-  .stat.stop{padding-right:70px;container-type:inline-size;background:color-mix(in srgb,var(--pc) 12%,var(--card));border-color:color-mix(in srgb,var(--pc) 25%,transparent)}
+  .stat.stop{padding-right:84px;container-type:inline-size;background:color-mix(in srgb,var(--pc) 12%,var(--card));border-color:color-mix(in srgb,var(--pc) 25%,transparent)}
   .stat.stop .nm{font-size:min(19px,14.5cqi);font-weight:800;color:var(--pc);letter-spacing:-.02em;margin-top:8px;white-space:nowrap}
   .stat.stop .s{font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.3}
   .stat.stop .nm{line-height:1.2}
-  .stat.stop img{position:absolute;right:-4px;bottom:-6px;width:72px;height:72px;object-fit:contain}
-  @media (min-width:720px){.stats{grid-template-columns:.7fr 1.3fr}.stat{padding:22px;min-height:150px}.stat.stop{padding-right:170px}.stat.stop .nm{font-size:min(28px,15.5cqi)}.stat .big{font-size:64px;margin-top:14px}.stat.stop img{width:150px;height:150px;right:6px;bottom:-14px}}
+  .stat.stop img{position:absolute;right:-6px;bottom:-8px;width:90px;height:90px;object-fit:contain}
+  @media (min-width:720px){.stats{grid-template-columns:.7fr 1.3fr}.stat{padding:22px;min-height:150px}.stat.stop{padding-right:200px}.stat.stop .nm{font-size:min(28px,15.5cqi)}.stat .big{font-size:64px;margin-top:14px}.stat.stop img{width:184px;height:184px;right:4px;bottom:-22px}}
   .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
   .toolbar .btn{padding:10px 15px;font-size:13.5px}
   .rec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
@@ -264,11 +264,14 @@
   .rec.open .chev{transform:rotate(90deg)}
   .rec-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
   .rec-body-inner{padding:2px 16px 18px;border-top:1px solid var(--line)}
-  .kv{display:flex;flex-direction:column;gap:7px;margin-top:14px;font-size:13.5px}
-  .kv .r{display:flex;justify-content:space-between;gap:12px}
-  .kv .r span:first-child{color:var(--ink2)} .kv .r span:last-child{font-weight:600;text-align:right}
-  .ans-list{margin-top:14px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink2)}
-  .ans-list .a{display:flex;gap:8px} .ans-list .a b{color:var(--ink);font-weight:600;flex:none}
+  .kv{display:grid;grid-template-columns:max-content 1fr;column-gap:0;margin-top:6px;font-size:13.5px}
+  .kv .r{display:contents}
+  .kv .r span{padding:9px 0;border-bottom:1px solid var(--line)}
+  .kv .r span:first-child{color:var(--ink2);padding-right:18px} .kv .r span:last-child{font-weight:600;text-align:left}
+  .rsec{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:16px 0 2px}
+  .kv+.rsec{margin-top:24px}
+  .ans-list{margin-top:15px;display:grid;grid-template-columns:28px 1fr;row-gap:8px;font-size:13px;color:var(--ink);line-height:1.4}
+  .ans-list .a{display:contents} .ans-list .a b{color:var(--ink2);font-weight:600}
   .empty{text-align:center;padding:50px 20px;color:var(--ink2)}
   .empty svg{width:52px;height:52px;color:var(--accent);opacity:.75;margin-bottom:14px} .empty p{font-size:15px}
   .danger{color:#ff453a!important;border-color:color-mix(in srgb,#ff453a 30%,var(--line))!important}
@@ -368,8 +371,11 @@
   .sitpill{display:inline-block;margin:22px 0 4px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:14px;font-weight:500;line-height:1.35}
   @media (max-width:520px){.sitpill{border-radius:18px}}
   .rec-head .av img{width:88%;height:88%;object-fit:contain}
-  .recact{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .recact{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-bottom:6px}
   .recact .btn{padding:9px 15px;font-size:13px}
+  .recact .rv{margin-left:auto;background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 30%,transparent)}
+  .recact .rv:hover{filter:brightness(1.05)}
+  .recact .del{color:var(--ink2)}
   .toolbar .tbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);align-self:center;margin-right:2px}
   .backreg{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
   .backreg:hover{color:var(--ink)}
@@ -416,7 +422,7 @@
           <p>As respostas ficam guardadas só neste navegador, no teu dispositivo. Nada é enviado para lado nenhum e só tu lhes acedes. Cada resultado pode ser descarregado para guardares.</p>
           <p class="finep-h">Créditos</p>
           <p>Mentor do projeto e criador da primeira versão deste questionário: <b>Francisco Alexandre Jorge</b>, licenciado em Gestão de Recursos Humanos pela Universidade de Humanidades e Tecnologias de Lisboa, técnico especialista em Sistemas de Gestão da Qualidade e formador de formadores.</p>
-          <p>Animação de fundo: "Endless animation of flying bubbles", de Aleksei Vasileika.</p>
+          <p>Animação de fundo de <b>Aleksei Vasileika</b>.</p>
           <p>Criado e desenvolvido por <a href="https://www.fffdesignassembly.com" target="_blank" rel="noopener"><b>FFF Design Assembly</b></a>.</p>
         </div>
       </details>
@@ -1078,7 +1084,7 @@ function renderRegistos(){
     const domNames=profTitle(r);
     const scLine=scoreLine(r);
     const ans=QUESTIONS.map((q,i)=>{const a=r.answers[i];return a==null?"":'<div class="a"><b>Q'+(i+1)+'</b><span>'+escapeHtml(q.o[a])+'</span></div>';}).join("");
-    return '<div class="rec" id="rec-'+r.id+'"><button class="rec-head" onclick="toggleRec(\''+r.id+'\')"><div class="av" style="background:color-mix(in srgb,'+p.color+' 16%,var(--bg2))"><img src="'+MASCOTS[r.dominante[0]]+'" alt="'+p.name+'"></div><div class="info"><div class="n">'+escapeHtml(r.nome)+' <span style="color:var(--ink2);font-weight:500">· '+r.id+'</span></div><div class="s">'+escapeHtml(domNames)+' · '+VIA[r.via].name+(r.concelho&&r.concelho!=="Oeiras"?' · '+escapeHtml(r.concelho):"")+' · '+ds+'</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rec-body"><div class="rec-body-inner"><div class="kv"><div class="r"><span>Perfil identificado</span><span>'+escapeHtml(domNames)+'</span></div><div class="r"><span>Pontos</span><span>'+scLine+'</span></div><div class="r"><span>Via de ensino</span><span>'+VIA[r.via].name+'</span></div><div class="r"><span>Concelho</span><span>'+escapeHtml(r.concelho||"Oeiras")+'</span></div><div class="r"><span>Situação</span><span>'+SIT[r.situacao].label+'</span></div></div><div class="ans-list">'+ans+'</div><div class="recact"><button class="btn btn-primary" onclick="viewRecord(\''+r.id+'\')">Ver resultado</button><button class="btn btn-ghost" onclick="exportJSON(\''+r.id+'\')">'+DL+'JSON</button><button class="btn btn-ghost" onclick="exportCSV(\''+r.id+'\')">'+DL+'CSV</button><button class="btn btn-ghost danger" onclick="deleteRecord(\''+r.id+'\')">'+TRASH+'Apagar</button></div></div></div></div>';
+    return '<div class="rec" id="rec-'+r.id+'"><button class="rec-head" onclick="toggleRec(\''+r.id+'\')"><div class="av" style="background:color-mix(in srgb,'+p.color+' 16%,var(--bg2))"><img src="'+MASCOTS[r.dominante[0]]+'" alt="'+p.name+'"></div><div class="info"><div class="n">'+escapeHtml(r.nome)+' <span style="color:var(--ink2);font-weight:500">· '+r.id+'</span></div><div class="s">'+escapeHtml(domNames)+' · '+VIA[r.via].name+(r.concelho&&r.concelho!=="Oeiras"?' · '+escapeHtml(r.concelho):"")+' · '+ds+'</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rec-body"><div class="rec-body-inner"><div class="rsec">Resumo</div><div class="kv"><div class="r"><span>Perfil identificado</span><span>'+escapeHtml(domNames)+'</span></div><div class="r"><span>Pontos</span><span>'+scLine+'</span></div><div class="r"><span>Via de ensino</span><span>'+VIA[r.via].name+'</span></div><div class="r"><span>Concelho</span><span>'+escapeHtml(r.concelho||"Oeiras")+'</span></div><div class="r"><span>Situação</span><span>'+SIT[r.situacao].label+'</span></div></div><div class="rsec">Respostas</div><div class="ans-list">'+ans+'</div><div class="recact"><button class="btn btn-ghost" onclick="exportJSON(\''+r.id+'\')">'+DL+'JSON</button><button class="btn btn-ghost" onclick="exportCSV(\''+r.id+'\')">'+DL+'CSV</button><button class="btn btn-ghost del" onclick="deleteRecord(\''+r.id+'\')">'+TRASH+'Apagar</button><button class="btn btn-primary rv" style="--pc:'+p.color+'" onclick="viewRecord(\''+r.id+'\')">Ver resultado</button></div></div></div></div>';
   }).join("");
   el.innerHTML=stats+toolbar+rows;
 }

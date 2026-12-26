@@ -1107,7 +1107,7 @@ document.addEventListener("click",()=>document.querySelectorAll(".lmw.open").for
 function clearAll(){if(!confirm("Apagar TODOS os registos deste navegador? Esta ação não pode ser anulada."))return;try{localStorage.removeItem(K_REC)}catch(e){}renderRegistos();toast("Todos os registos apagados");}
 
 /* ===================== REGISTOS ===================== */
-const HOWL='Como estamos em período de testes, podes consultar a <a class="howl" href="metodologia.html">metodologia</a>.';
+const HOWL='Consulta aqui a <a class="howl" href="metodologia.html">metodologia</a>.';
 function renderRegistos(){
   const all=loadRecords().slice().reverse();
   const el=document.getElementById("area-registos");

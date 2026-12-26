@@ -427,7 +427,7 @@
       <details class="finep">
         <summary>Fontes e considerações <svg class="finep-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="finep-body">
-          <p>Cruza três variáveis: <b>(1)</b> o teu perfil, um de quatro: <b>Tecnológico e Prático</b>, <b>Científico e Saúde</b>, <b>Social e Humano</b> ou <b>Gestão e Criativo</b>. É medido por 5 perguntas de interesses (2 pontos por resposta, total de 10), que têm por base o modelo RIASEC de John Holland; em caso de empate aparecem mais 3 perguntas, só com as respostas dos dois perfis empatados, para que fique sempre um só perfil; <b>(2)</b> aptidões e preferências de estudo e de ambiente de trabalho; <b>(3)</b> dados de mercado em Portugal, empregabilidade e salários por área.</p>
+          <p>Cruza três variáveis: <b>(1)</b> o teu perfil, um de quatro: <b>Tecnológico e Prático</b>, <b>Científico e Saúde</b>, <b>Social e Humano</b> ou <b>Gestão e Criativo</b>. É medido por 5 perguntas de interesses (2 pontos por resposta, total de 10), que têm por base o modelo RIASEC de John Holland; em caso de empate aparecem mais 2 ou 3 perguntas, só com as respostas dos dois perfis empatados, para que fique sempre um só perfil; <b>(2)</b> aptidões e preferências de estudo e de ambiente de trabalho; <b>(3)</b> dados de mercado em Portugal, empregabilidade e salários por área.</p>
           <p>Os dados de mercado são <b>indicativos (2024–2026)</b>, compilados de DGEEC/InfoCursos, EDULOG/EDUSTAT, INE, IEFP e guias salariais (Hays, Randstad, Adecco). São médias por área e escondem diferenças grandes por curso, instituição e região (confirmar em infocursos.medu.pt).</p>
           <p>As escolas são da rede pública e profissional de <b>Oeiras e arredores</b> (guias de matrícula de Oeiras e Cascais e oferta das escolas). A oferta muda a cada ano letivo (confirmar em educacao.oeiras.pt, na escola e na DGEstE).</p>
           <p><b>Instrumento de apoio à decisão:</b> não substitui aconselhamento vocacional profissional.</p>
@@ -484,7 +484,7 @@ const QUESTIONS=[
    o:["Estou no 9.º ano (a escolher o Secundário).","Estou no Secundário (10.º, 11.º ou 12.º ano).","Já terminei o Secundário / procuro reconversão."], map:["9ano","secundario","terminou"]}
 ];
 // Desempate: só aparece a quem empata no Bloco 1, e só com as respostas dos dois perfis empatados.
-// Respostas pela ordem de sempre: T, C, S, G. São 3 perguntas com 2 respostas, por isso há sempre um vencedor.
+// Respostas pela ordem de sempre: T, C, S, G. Se o mesmo perfil ganhar as duas primeiras, acaba aí; a terceira só aparece quando fica 1-1. Há sempre um vencedor.
 const TIEQ=[
   {t:"A tua escola vai organizar um grande evento solidário. Como preferes ajudar?",
    o:["Montar o som, as luzes e os computadores, ou criar o site do evento.","Tratar dos primeiros socorros e garantir que a comida é segura para todos.","Receber os convidados, animar as atividades e apoiar quem precisa.","Criar os cartazes, divulgar nas redes sociais e arranjar patrocinadores."]},
@@ -658,11 +658,13 @@ function updateConcelho(v){
 }
 
 let state={name:"",freguesia:"",slide:0,answers:{},tie:{}};
-// O percurso depende das respostas: 7 perguntas, ou 10 se houver empate no Bloco 1.
-function slides(){const q=i=>({t:"q",q:i});return [0,1,2,3,4].map(q).concat(tiePair(state.answers)?[0,1,2].map(i=>({t:"tie",q:i})):[],[5,6].map(q));}
+// O percurso depende das respostas: 7 perguntas, ou 9 a 10 se houver empate no Bloco 1.
+function slides(){const q=i=>({t:"q",q:i});return [0,1,2,3,4].map(q).concat(tiePair(state.answers)?(needThird(state.tie)?[0,1,2]:[0,1]).map(i=>({t:"tie",q:i})):[],[5,6].map(q));}
+// A 3.ª pergunta extra só é precisa quando as duas primeiras dão 1-1.
+function needThird(t){return !!t&&t[0]!=null&&t[1]!=null&&t[0]!==t[1];}
 function answered(c){return c.t==="tie"?state.tie[c.q]!=null:state.answers[c.q]!=null;}
 // Se o par empatado mudar, as respostas de desempate anteriores deixam de contar.
-function syncTie(){const p=(tiePair(state.answers)||[]).join("");if(state.tie.par!==p)state.tie=p?{par:p}:{};}
+function syncTie(){const p=(tiePair(state.answers)||[]).join("");if(state.tie.par!==p)state.tie=p?{par:p}:{};if(!needThird(state.tie))delete state.tie[2];}
 const K_REC="fq_records_v3",K_CNT="fq_counter_v3",K_PROG="fq_progress_v1";
 
 /* ===================== TABS ===================== */
@@ -704,9 +706,9 @@ function startQuiz(){
 }
 function renderStep(){
   syncTie();
-  const S=slides(),i=state.slide,cur=S[i],tie=cur.t==="tie",extra=S.length>7;
+  const S=slides(),i=state.slide,cur=S[i],tie=cur.t==="tie",extra=S.length-7;
   // a barra nunca anda para trás: as perguntas extra ocupam o espaço entre a 5.ª e a 6.ª
-  const pos=!extra||i<5?i+1:(i<8?5+(i-4)/4:i-2);
+  const pos=i<5?i+1:(i<5+extra?5+(i-4)/4:i+1-extra);
   document.getElementById("progFill").style.width=pos/7*100+"%";
   document.getElementById("progPct").textContent=Math.round(pos/7*100)+"%";
   document.getElementById("backBtn").style.visibility=i===0?"hidden":"visible";
@@ -731,7 +733,7 @@ function renderStep(){
   fwd.style.visibility=answered(cur)?"visible":"hidden";
   fwd.textContent=i===S.length-1?"Ver o meu resultado":"Avançar →";
 }
-const BLOCKS=[{n:"Bloco 1 de 2",t:"Interesses",s:"5 perguntas sobre o que gostas de fazer.",d:0},{n:"Bloco 1 de 2",t:"Só mais 3 perguntas",s:"Para acertarmos melhor no teu perfil.",d:0},{n:"Bloco 2 de 2",t:"Via de Ensino",s:"2 perguntas sobre como preferes aprender.",d:1}];
+const BLOCKS=[{n:"Bloco 1 de 2",t:"Interesses",s:"5 perguntas sobre o que gostas de fazer.",d:0},{n:"Bloco 1 de 2",t:"Só mais umas perguntas",s:"Para acertarmos melhor no teu perfil.",d:0},{n:"Bloco 2 de 2",t:"Via de Ensino",s:"2 perguntas sobre como preferes aprender.",d:1}];
 function blockOf(i){const c=slides()[i];return c.t==="tie"?1:(c.q<5?0:2);}
 let _busy=false,_biT=null;
 function showBlockIntro(b,done){
@@ -768,15 +770,15 @@ function homeToStart(){const hasProg=state.slide>0||Object.keys(state.answers||{
 
 /* ===================== PONTUAÇÃO ===================== */
 // Cada resposta vale 2 pontos para um só perfil (a→T, b→C, c→S, d→G; chaves internas R, I, S, G).
-// Com 5 perguntas só pode haver empate entre 2 perfis, nunca 3. Nesse caso entram as 3 perguntas de desempate,
-// que também valem 2 pontos: um dos dois ganha sempre por 3-0 ou 2-1.
+// Com 5 perguntas só pode haver empate entre 2 perfis, nunca 3. Nesse caso entram as perguntas de desempate,
+// que também valem 2 pontos: um dos dois ganha sempre por 2-0 ou 2-1.
 const ORD4=["R","I","S","G"], GK=["A","E","C"], PTS=2;
 function points(answers){const s={R:0,I:0,S:0,G:0};for(let i=0;i<5;i++){const a=answers?answers[i]:null;if(a!=null&&ORD4[a])s[ORD4[a]]+=PTS;}return s;}
 function leaders(s){const m=Math.max.apply(null,ORD4.map(k=>s[k]));return ORD4.filter(k=>s[k]===m);}
 function tiePair(answers){for(let i=0;i<5;i++)if(!answers||answers[i]==null)return null;const l=leaders(points(answers));return l.length===2?l:null;}
 function scoreFrom(answers,tie){
   const s=points(answers), pair=tiePair(answers);
-  if(pair)for(let i=0;i<3;i++){const k=ORD4[tie?tie[i]:-1];if(pair.indexOf(k)>=0)s[k]+=PTS;}
+  if(pair)for(let i=0;i<(needThird(tie)?3:2);i++){const k=ORD4[tie?tie[i]:-1];if(pair.indexOf(k)>=0)s[k]+=PTS;}
   const lead=leaders(s);
   return {scores:s,gsub:GK.slice(),lead,dom:ORDER.filter(k=>lead.indexOf(k)>=0||(lead.indexOf("G")>=0&&GK.indexOf(k)>=0))};
 }

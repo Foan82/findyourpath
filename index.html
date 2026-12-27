@@ -5,6 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Find Your Path</title>
+<!-- Pré-visualização do link quando é partilhado -->
+<meta name="description" content="Descobre o teu perfil e os caminhos que combinam contigo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Find Your Path">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://foan82.github.io/findyourpath/">
+<meta property="og:title" content="Find Your Path">
+<meta property="og:description" content="Descobre o teu perfil e os caminhos que combinam contigo.">
+<meta property="og:image" content="https://foan82.github.io/findyourpath/partilha.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Find Your Path, com as quatro personagens dos perfis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find Your Path">
+<meta name="twitter:description" content="Descobre o teu perfil e os caminhos que combinam contigo.">
+<meta name="twitter:image" content="https://foan82.github.io/findyourpath/partilha.jpg">
 <style>
   :root{
     --bg:#ebf2fc; --bg2:#ffffff; --card:#ffffff; --ink:#1d1d1f; --ink2:#6e6e73;
@@ -184,14 +201,6 @@
   @keyframes biUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){#qWrap.in,#qWrap.in .opt,#qWrap.in .vt,.blockintro,.blockintro *{animation:none}#qWrap.out{transition:none}}
   @media (prefers-reduced-motion:reduce){.res-mascot img{animation:none}}
-  @property --mixc{syntax:'<color>';inherits:true;initial-value:#ef7ab3}
-  .mixroot{animation:mixC 9s ease-in-out infinite}
-  .res-mascot.mix img{position:absolute;inset:0;opacity:0;animation:mixFade 9s ease-in-out infinite both, mascotFloat 4.5s ease-in-out infinite}
-  .res-mascot.mix img:nth-child(2){animation-delay:3s,0s}
-  .res-mascot.mix img:nth-child(3){animation-delay:6s,0s}
-  @keyframes mixFade{0%{opacity:0}11%,33.3%{opacity:1}44.4%,100%{opacity:0}}
-  @keyframes mixC{0%{--mixc:#f2c552}11%,33.3%{--mixc:#ef7ab3}44.4%,66.6%{--mixc:#f59271}77.7%,100%{--mixc:#f2c552}}
-  @media (prefers-reduced-motion:reduce){.mixroot{animation:none}.res-mascot.mix img{animation:none}.res-mascot.mix img:first-child{opacity:1}}
   .section-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin:28px 0 14px}
   .bars{display:flex;flex-direction:column;gap:12px}
   .bar-row{display:flex;align-items:center;gap:13px}
@@ -330,11 +339,6 @@
   @media (max-width:350px){.vA{gap:5px}.vA .nm{font-size:8.5px;letter-spacing:-.02em}}
   .vA .ms{display:flex;justify-content:center;align-items:flex-end;margin-bottom:-6px;position:relative;z-index:1}
   .vA .ms img{margin-bottom:0}
-  .vA .ms.mixm{display:grid;justify-items:center}
-  .vA .ms.mixm img{grid-area:1/1;align-self:end;opacity:0;animation:mixFade 9s ease-in-out infinite both}
-  .vA .ms.mixm img:nth-child(2){animation-delay:3s}
-  .vA .ms.mixm img:nth-child(3){animation-delay:6s}
-  @media (prefers-reduced-motion:reduce){.vA .ms.mixm img{animation:none}.vA .ms.mixm img:first-child{opacity:1}}
   .vnote{font-size:12.5px;line-height:1.45;color:var(--ink2);margin:10px 2px 0}
   @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
   /* ---- B: anel à volta da personagem ---- */
@@ -798,9 +802,10 @@ function leadOf(rec){return rec.lead||[...new Set((rec.dominante||[]).map(k=>GK.
 function gsOf(rec){return rec.gsub||GK;}
 function subKeys(rec,k){return k==="G"?gsOf(rec):[k];}
 function keysOf(rec){return leadOf(rec).flatMap(k=>subKeys(rec,k));}
-function colorK(rec,k){const g=subKeys(rec,k);return g.length===3?"var(--mixc)":"var(--"+g[0]+")";}
-function colorOf(rec){return colorK(rec,leadOf(rec)[0]);}
-function isMix(rec){return gsOf(rec).length===3;}
+// Cada perfil tem uma só personagem e uma só cor; o Gestão e Criativo usa sempre a do lápis (A)
+function faceOf(k){return k==="G"?"A":k;}
+function colorK(k){return "var(--"+faceOf(k)+")";}
+function colorOf(rec){return colorK(leadOf(rec)[0]);}
 function profTitle(rec){return leadOf(rec).map(k=>PERFIS[k].name).join(" + ");}
 function gLine(rec){const g=gsOf(rec);return leadOf(rec).indexOf("G")<0||g.length===3?"":"Mais virado para "+g.map(k=>GSUB[k].verbo).join(" e ");}
 function profFull(rec){const l=gLine(rec);return profTitle(rec)+(l?" ("+l.charAt(0).toLowerCase()+l.slice(1)+")":"");}
@@ -895,7 +900,7 @@ function clean(img,c){const cv=document.createElement("canvas");cv.width=cv.heig
   if(zf[i]&&!pm[i]){for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=X+dx;if(yy>=0&&yy<W&&xx>=0&&xx<W)a=Math.min(a,na[yy*W+xx]);}}
   if(cut&&y>=cut)a=0;d[i*4+3]=a>.004?Math.round(a*255):0;}
  return id;}
-function start(cv,SRC,opt){opt=opt||{};const keys=opt.keys||(opt.only?[opt.only]:["A","R","I","S","E","C"]);let alive=true;
+function start(cv,SRC,opt){opt=opt||{};const keys=opt.keys||(opt.only?[opt.only]:["A","R","I","S"]);let alive=true;
  // sem WebGL: imagem parada, já sem a poça branca e com a sombra suave
  const fb=()=>{const k=keys[0],p=P[k],im=new Image();im.onload=()=>{const c2=document.createElement("canvas");c2.className=cv.className;c2.setAttribute("aria-hidden","true");c2.width=c2.height=560;const x=c2.getContext("2d");
    const sh=p.sh;x.save();x.translate(sh[0],sh[1]);x.scale(1,sh[3]/sh[2]);const gr=x.createRadialGradient(0,0,0,0,0,sh[2]);gr.addColorStop(0,"rgba(77,51,122,.30)");gr.addColorStop(.18,"rgba(77,51,122,.30)");gr.addColorStop(1,"rgba(77,51,122,0)");x.fillStyle=gr;x.beginPath();x.arc(0,0,sh[2],0,7);x.fill();x.restore();
@@ -991,7 +996,7 @@ return {start,P};})();
   fit();addEventListener("resize",fit);if(window.visualViewport)visualViewport.addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,400);
   if(window.ResizeObserver){const ro=new ResizeObserver(()=>fit());[sp,sub,inp,document.body].forEach(e=>ro.observe(e));}
   if(window.IntersectionObserver)new IntersectionObserver(()=>fit()).observe(sp);
-  window.__homeHero=FYPHero.start(cv,MASCOTS,{keys:["A","R","I","S","E","C"],hold:7000});
+  window.__homeHero=FYPHero.start(cv,MASCOTS,{keys:["A","R","I","S"],hold:7000});
 })();
 function animateStatMascot(k){try{
   if(window.__statHero){window.__statHero.stop();window.__statHero=null;}
@@ -1002,12 +1007,12 @@ function animateStatMascot(k){try{
   window.__statHero=FYPHero.start(cv,MASCOTS,{keys:[k],hold:1e9,onready:done});
   if(!window.__statHero)done();
 }catch(e){console.error(e);}}
-// um grupo de personagens por perfil em destaque: num empate aparecem as duas, lado a lado
-function animateResMascot(groups){try{
+// uma personagem por perfil em destaque: nos registos antigos com empate aparecem as duas, lado a lado
+function animateResMascot(faces){try{
   (window.__resHero||[]).forEach(h=>h.stop());window.__resHero=[];
   document.querySelectorAll("#screen-res .res-mascot .m").forEach((box,i)=>{
     const cv=document.createElement("canvas");cv.className="res-ms";cv.setAttribute("aria-hidden","true");box.appendChild(cv);
-    const h=FYPHero.start(cv,MASCOTS,{keys:groups[i],hold:2100,fade:450});if(h)window.__resHero.push(h);
+    const h=FYPHero.start(cv,MASCOTS,{keys:[faces[i]],hold:1e9});if(h)window.__resHero.push(h);
   });
 }catch(e){console.error(e);}}
 
@@ -1033,15 +1038,15 @@ function procV(s){return s.split(/[.;]/)[0];}
 function procS(s){const i=s.search(/[.;]/);return i>0?s.slice(i+1).trim():"";}
 function headerSplit(rec){
   const l=leadOf(rec), duo=l.length>1, gl=gLine(rec);
-  const blk=k=>{const p=PERFIS[k];return '<div class="pblk" style="--pc2:'+colorK(rec,k)+'"><h2>'+escapeHtml(p.name)+'</h2>'+(k==="G"&&gl?'<div class="gline">'+gl+'</div>':'')+'<p><b>'+p.tag+'.</b> '+escapeHtml(p.desc)+'</p></div>';};
+  const blk=k=>{const p=PERFIS[k];return '<div class="pblk" style="--pc2:'+colorK(k)+'"><h2>'+escapeHtml(p.name)+'</h2>'+(k==="G"&&gl?'<div class="gline">'+gl+'</div>':'')+'<p><b>'+p.tag+'.</b> '+escapeHtml(p.desc)+'</p></div>';};
   return '<div class="hsplit'+(duo?' duo':'')+'"><div><div class="big">'+(duo?"O teu perfil combinado":"O teu perfil")+'</div>'+l.map(blk).join("")+'</div>'
-    +'<div class="res-mascot'+(duo?' duo':'')+'" style="--mc:'+colorOf(rec)+'">'+l.map(k=>'<div class="m" style="--mc:'+colorK(rec,k)+'"></div>').join("")+'</div></div>';
+    +'<div class="res-mascot'+(duo?' duo':'')+'" style="--mc:'+colorOf(rec)+'">'+l.map(k=>'<div class="m" style="--mc:'+colorK(k)+'"></div>').join("")+'</div></div>';
 }
 function vizA(rec){
   const p=pct(rec), s=sorted(rec), mx=p[s[0]]||1;
   const sp=(typeof SIT_SHORT!=='undefined'&&SIT_SHORT[rec.situacao])?'<div class="sitpill"><span>'+SIT_SHORT[rec.situacao]+'</span></div>':'';
   const lead=leadOf(rec);
-  const col=(k,i)=>{const ks=subKeys(rec,k),mx3=ks.length===3;return '<div class="col'+(lead.indexOf(k)<0?' dim':'')+'" style="--pc:'+colorK(rec,k)+'"><div class="ms'+(mx3?' mixm':'')+'">'+(mx3?ks:ks.slice(0,1)).map(x=>'<img src="'+MASCOTS[x]+'" alt="">').join("")+'</div><div class="bar" style="height:'+Math.round(28+p[k]/mx*104)+'px;animation-delay:'+(i*80)+'ms">'+p[k]+'%</div><div class="nm">'+PERFIS[k].name+'</div></div>';};
+  const col=(k,i)=>{return '<div class="col'+(lead.indexOf(k)<0?' dim':'')+'" style="--pc:'+colorK(k)+'"><div class="ms"><img src="'+MASCOTS[faceOf(k)]+'" alt=""></div><div class="bar" style="height:'+Math.round(28+p[k]/mx*104)+'px;animation-delay:'+(i*80)+'ms">'+p[k]+'%</div><div class="nm">'+PERFIS[k].name+'</div></div>';};
   return sp+'<div class="vtitle">Os teus interesses</div><div class="vA">'+s.map(col).join("")+'</div>';
 }
 function cursoSection(rec,list){
@@ -1071,7 +1076,7 @@ function lower(rec){
       +'<div class="step"><div class="n">3</div><div><h4>Onde estudar?</h4><p><a href="#schoolsWrap" class="golink" onclick="event.preventDefault();document.getElementById(\'schoolsWrap\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+(rec.situacao==="terminou"||rec.situacao==="secundario"?"Vê onde estudar a seguir →":"Escolhe as escolas da tua zona →")+'</a></p></div></div>'
     +'</div>'
     +'<div class="vtitle">Mercado em Portugal</div><div class="stats">'
-      +'<div class="stile"><div class="k">Procura</div>'+area.procura.map(x=>(l.length>1?'<div class="pn" style="--pc:'+colorK(rec,x.k)+'">'+PERFIS[x.k].name+'</div>':'')+'<div class="v">'+escapeHtml(procV(x.t))+'</div><div class="s">'+escapeHtml(procS(x.t))+'</div>').join("")+'</div>'
+      +'<div class="stile"><div class="k">Procura</div>'+area.procura.map(x=>(l.length>1?'<div class="pn" style="--pc:'+colorK(x.k)+'">'+PERFIS[x.k].name+'</div>':'')+'<div class="v">'+escapeHtml(procV(x.t))+'</div><div class="s">'+escapeHtml(procS(x.t))+'</div>').join("")+'</div>'
       +'<div class="stile"><div class="k">Salário à entrada</div><div class="v">'+escapeHtml(salNum(area.salario).replace(/\s*€$/,""))+(/€$/.test(salNum(area.salario))?' <span class="vu">€/mês</span>':'')+'</div>'+salBar(area.salario)+'</div>'
     +'</div>'
     +'<div class="vtitle">As tuas forças</div><div class="forcas">'+forcas.map(f=>'<div class="forca"><i>✓</i>'+escapeHtml(f)+'</div>').join("")+'</div>'
@@ -1082,12 +1087,12 @@ function lower(rec){
 }
 function renderResult(rec){
   window.__rec=rec;
-  document.getElementById("screen-res").innerHTML='<div class="card'+(isMix(rec)?' mixroot':'')+'">'+headerSplit(rec)+vizA(rec)+lower(rec)
+  document.getElementById("screen-res").innerHTML='<div class="card">'+headerSplit(rec)+vizA(rec)+lower(rec)
   +'<div class="btnrow resrow"><button class="btn btn-ghost" onclick="showTab(\'registos\')">Ver registos</button><button class="btn btn-primary" onclick="resetToStart()">Novo questionário</button></div>'
   +'<div style="text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink2)">✓ Guardado nos teus registos</div></div>';
   document.getElementById("screen-q").classList.add("hidden");
   document.getElementById("screen-res").classList.remove("hidden");
-  animateResMascot(leadOf(rec).map(k=>subKeys(rec,k)));
+  animateResMascot(leadOf(rec).map(faceOf));
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function resetToStart(){clearTimeout(_biT);_busy=false;try{document.getElementById("blockIntro").hidden=true;document.getElementById("qWrap").classList.remove("out","in");}catch(e){}clearProgress();nameIn.value="";document.getElementById("screen-res").classList.add("hidden");document.getElementById("screen-q").classList.add("hidden");document.getElementById("screen-start").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
@@ -1122,14 +1127,14 @@ function renderRegistos(){
   if(!all.length){el.innerHTML='<div class="empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="26" height="32" rx="6"/><path d="M19 9V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2"/><path d="M18 21h12M18 28h12M18 35h8"/></svg><p>Ainda não há registos.<br>Preenche o questionário para começar a base de dados.<br>'+HOWL+'</p><div style="margin-top:20px"><button class="btn btn-primary" onclick="showTab(\'quiz\')">Fazer questionário</button></div></div>';return;}
   const n=all.length;
   const dist={};ORD4.forEach(k=>dist[k]=0);all.forEach(r=>leadOf(r).forEach(k=>dist[k]++));
-  const top=ORD4.slice().sort((a,b)=>dist[b]-dist[a])[0], topRec=all.find(r=>leadOf(r).indexOf(top)>=0), topM=subKeys(topRec,top)[0];
+  const top=ORD4.slice().sort((a,b)=>dist[b]-dist[a])[0], topM=faceOf(top);
   const stats='<div class="stats"><div class="stat"><span class="k">Registos</span><div class="big">'+n+'</div></div><div class="stat stop" style="--pc:'+"var(--"+topM+")"+'"><span class="k">Perfil mais comum</span><div class="nm">'+PERFIS[top].name+'</div><div class="s">'+dist[top]+' de '+n+' registos</div><img src="'+MASCOTS[topM]+'" alt=""></div></div>';
   const DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>';
   const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>';
   const MORE='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
   const toolbar=n<2?'':'<div class="lhead"><span class="lt">Todos os registos</span><div class="lmw"><button class="lmb" aria-label="Mais opções" aria-haspopup="true" onclick="event.stopPropagation();this.parentElement.classList.toggle(\'open\')">'+MORE+'</button><div class="lmenu" role="menu"><button role="menuitem" onclick="exportJSON()">'+DL+'Exportar JSON</button><button role="menuitem" onclick="exportCSV()">'+DL+'Exportar CSV</button><hr><button role="menuitem" class="dz" onclick="clearAll()">'+TRASH+'Apagar todos</button></div></div></div>';
   const rows=all.map(r=>{
-    const mk=keysOf(r)[0],p={color:"var(--"+mk+")"};const d=new Date(r.createdAt);
+    const mk=faceOf(leadOf(r)[0]),p={color:"var(--"+mk+")"};const d=new Date(r.createdAt);
     const ds=d.toLocaleDateString("pt-PT",{day:"2-digit",month:"short",year:"numeric"})+" · "+d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
     const domNames=profTitle(r);
     const scLine=scoreLine(r);

@@ -317,11 +317,11 @@
   .nv .forca i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--pc);color:#fff;font-style:normal;font-size:13px}
   @media (max-width:520px){.nv .stats,.nv .forcas{grid-template-columns:1fr}}
   /* ---- A: equipa (bars topped by mascots) ---- */
-  .vA{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(8px,2.4vw,20px);height:250px;padding:0 4px;margin-top:6px}
+  .vA{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(8px,2.4vw,20px);height:270px;padding:0 4px;margin-top:6px}
   .vA .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
   .vA img{width:min(84px,17vw);height:auto;margin-bottom:-6px;position:relative;z-index:1;transition:transform .3s}
   .vA .col.dim img{opacity:.55;filter:saturate(.6)}
-  .vA .bar{width:100%;max-width:150px;border-radius:14px 14px 6px 6px;background:color-mix(in srgb,var(--pc) 70%,#fff);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;color:#fff;font-weight:800;font-size:13px;animation:grow .9s cubic-bezier(.2,.9,.3,1) both;transform-origin:bottom}
+  .vA .bar{flex:none;width:100%;max-width:150px;border-radius:14px 14px 6px 6px;background:color-mix(in srgb,var(--pc) 70%,#fff);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;color:#fff;font-weight:800;font-size:13px;animation:grow .9s cubic-bezier(.2,.9,.3,1) both;transform-origin:bottom}
   .vA .col.dim .bar{background:color-mix(in srgb,var(--pc) 30%,var(--bg2));color:color-mix(in srgb,var(--pc) 75%,#1d1d1f)}
   .vA .nm{font-size:11.5px;font-weight:600;color:var(--ink2);margin-top:7px;text-align:center;line-height:1.25;min-height:2.5em}
   .vA .col{min-width:0}
@@ -1041,7 +1041,7 @@ function vizA(rec){
   const p=pct(rec), s=sorted(rec), mx=p[s[0]]||1;
   const sp=(typeof SIT_SHORT!=='undefined'&&SIT_SHORT[rec.situacao])?'<div class="sitpill"><span>'+SIT_SHORT[rec.situacao]+'</span></div>':'';
   const lead=leadOf(rec);
-  const col=(k,i)=>{const ks=subKeys(rec,k),mx3=ks.length===3;return '<div class="col'+(lead.indexOf(k)<0?' dim':'')+'" style="--pc:'+colorK(rec,k)+'"><div class="ms'+(mx3?' mixm':'')+'">'+(mx3?ks:ks.slice(0,1)).map(x=>'<img src="'+MASCOTS[x]+'" alt="">').join("")+'</div><div class="bar" style="height:'+Math.round(28+p[k]/mx*140)+'px;animation-delay:'+(i*80)+'ms">'+p[k]+'%</div><div class="nm">'+PERFIS[k].name+'</div></div>';};
+  const col=(k,i)=>{const ks=subKeys(rec,k),mx3=ks.length===3;return '<div class="col'+(lead.indexOf(k)<0?' dim':'')+'" style="--pc:'+colorK(rec,k)+'"><div class="ms'+(mx3?' mixm':'')+'">'+(mx3?ks:ks.slice(0,1)).map(x=>'<img src="'+MASCOTS[x]+'" alt="">').join("")+'</div><div class="bar" style="height:'+Math.round(28+p[k]/mx*104)+'px;animation-delay:'+(i*80)+'ms">'+p[k]+'%</div><div class="nm">'+PERFIS[k].name+'</div></div>';};
   return sp+'<div class="vtitle">Os teus interesses</div><div class="vA">'+s.map(col).join("")+'</div>';
 }
 function cursoSection(rec,list){
